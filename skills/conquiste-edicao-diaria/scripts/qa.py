@@ -4,11 +4,47 @@ Checa: 1080x1920, 30fps, H.264, AAC 48k, duração, loudness integrado (alvo -14
 ±1.5 LUFS), true peak <= -1.0 dBTP, frames pretos, silêncio total.
 Grava qa/qa-tecnico.json e contact-sheets/<id>.jpg. Sai com código 1 se algo falhar.
 
+Também varre termos proibidos (spec.json "proibidos" + PROIBIDOS_PADRAO) no texto de
+tela do spec, na fala (base/<id>_palavras.json) e em legendas-de-post.md. Achado vira
+erro, exceto em reel com "pendente" no spec, que é listado como pendente.
+
 Uso: qa.py <workdir>
 """
 import glob, json, os, re, subprocess, sys
 
 workdir = sys.argv[1]
+PROIBIDOS_PADRAO = ["60%", "60 %", "sessenta por cento", "corta 60", "corte de 60", "cortar 60", "comente teste"]
+
+
+def norm(t):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t.lower())
+    return " ".join("".join(c for c in t if not unicodedata.combining(c)).split())
+
+
+spec = {}
+if os.path.exists(f"{workdir}/spec.json"):
+    spec = json.load(open(f"{workdir}/spec.json"))
+reels_spec = {r["id"]: r for r in spec.get("reels", [])}
+proibidos = [norm(x) for x in dict.fromkeys(PROIBIDOS_PADRAO + spec.get("proibidos", []))]
+post = norm(open(f"{workdir}/legendas-de-post.md").read()) if os.path.exists(f"{workdir}/legendas-de-post.md") else ""
+
+
+def varre(rid):
+    achados = []
+    rs = reels_spec.get(rid, {})
+    tela = norm(json.dumps({k: v for k, v in rs.items() if k not in ("pendente", "correcoes")}, ensure_ascii=False))
+    for el in rs.get("elementos", []):
+        if el.get("tipo") == "contador" and "%" in json.dumps(el, ensure_ascii=False):
+            achados.append("tela: contador em %")
+    pw = f"{workdir}/base/{rid}_palavras.json"
+    fala = norm(" ".join(w["text"] for w in json.load(open(pw))["palavras"])) if os.path.exists(pw) else ""
+    for t in proibidos:
+        if t in tela: achados.append(f"tela: '{t}'")
+        if t in fala: achados.append(f"fala: '{t}'")
+    return achados
+
+
 os.makedirs(f"{workdir}/contact-sheets", exist_ok=True)
 os.makedirs(f"{workdir}/qa", exist_ok=True)
 res, bad = {}, False
@@ -37,6 +73,12 @@ for f in sorted(glob.glob(f"{workdir}/finais/*_final.mp4")):
     if TP > -1.0: errs.append(f"true peak {TP}")
     if blacks: errs.append("frame preto")
     if not (8 <= r["duracao_s"] <= 30): errs.append("duração")
+    achados = varre(rid)
+    if achados and reels_spec.get(rid, {}).get("pendente"):
+        r["pendente"] = reels_spec[rid]["pendente"]
+        r["proibidos_pendentes"] = achados
+    else:
+        errs += [f"proibido {a}" for a in achados]
     r["ok"], r["erros"] = not errs, errs
     bad |= bool(errs)
     res[rid] = r
@@ -46,5 +88,10 @@ for f in sorted(glob.glob(f"{workdir}/finais/*_final.mp4")):
                    check=True)
     print(f"{rid}: {'OK' if not errs else 'FALHA ' + ', '.join(errs)} | {r['duracao_s']}s {r['res']} "
           f"{r['fps']} I={I} TP={TP}")
+post_achados = [t for t in proibidos if t in post]
+if post_achados:
+    bad = True
+    res["_legendas_de_post"] = {"ok": False, "erros": [f"proibido '{t}'" for t in post_achados]}
+    print("legendas-de-post.md: FALHA proibido", post_achados)
 json.dump(res, open(f"{workdir}/qa/qa-tecnico.json", "w"), ensure_ascii=False, indent=1)
 sys.exit(1 if bad else 0)

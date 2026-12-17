@@ -13,7 +13,10 @@ Leia antes de editar. Acrescente uma entrada datada ao final de cada execução.
 - **Acentos em caixa alta precisam de folga no topo do sprite** (corrigido em `draw_lines`).
 - **Geração do Omni pode criar moldura/borda nos últimos frames** (06 cena 2 a partir de 6.70s). Ao usar `hold`, confira o frame congelado.
 - **Trilha/SFX:** o pack de 2026-12-17 trouxe só links de busca, sem arquivo nem licença por item. Sem arquivo licenciado no pack, saia só com a voz e reporte. Não baixe nem sintetize por conta própria.
-- **Upload pelo conector do Drive:** limite de cerca de 7 MB por arquivo e 10 MB por chamada. Os finais a CRF 18 têm de 9 a 11 MB e **não sobem**. Capas, contact sheets e relatórios sobem normalmente. Decisão sobre os MP4: pendente com Rafael (ver entrada de 2026-12-17).
+- **Upload pelo conector do Drive:** limite de cerca de 7 MB por arquivo e 10 MB por chamada. Os finais a CRF 18 têm de 9 a 11 MB e não sobem. Padrão: `drive_copy.sh` gera cópias 2-pass com cerca de 6,8 MB, a 3,7 a 4,0 Mbps, sem perda visível no QA. Suba uma por chamada.
+- **A calculadora é a "calculadora gratuita de prontidão pra sair de casa"** (errata de 2026-12-17). Nunca use "CORTA 60%", "corte de 60%" nem contador de 0 a 60% em overlay, placar, botão, capa ou legenda de post. Medidor "PRONTIDÃO" sobe sem %. O CTA padrão é calculadora de prontidão + comunidade, nunca "comente TESTE". A errata prevalece sobre as cópias antigas de roteiro e elementos no Drive. `qa.py` bloqueia esses termos.
+- **Fala errada só se corrige com crédito** (regenerar a cena ou trocar o áudio na ElevenLabs). Marque `pendente` no spec, reporte e peça aprovação a Rafael. Nunca gaste sem ela.
+- **Entrega inclui pacote de pós** (`pospack.py`), com SRT por reel, transcrição, áudio master, timeline de palavras, spec, QA e snapshot do pipeline, mais o LEIA-ME. Rafael pediu isso em 2026-12-17.
 - **Transcrição:** ElevenLabs Scribe (`stt.sh`) dá tempo por palavra confiável em pt-BR. Corrija a grafia via `correcoes` (ex.: "Calção" para "Caução", "Cê" para "Você").
 - **Loudness:** loudnorm em duas passadas para -14 LUFS e TP -1.5 deu de -12.9 a -14.2 LUFS e TP ≤ -1.4 em todos.
 
@@ -24,3 +27,10 @@ Leia antes de editar. Acrescente uma entrada datada ao final de cada execução.
 - O QA visual por contact sheet (2 fps, 10x3) pegou todos os problemas. Não pule essa etapa.
 - Divergências de fala vs roteiro: 05 cena 2 sem "no link". 06 "Continua" seco. Registradas para Rafael.
 - Pendências: arquivos de trilha/SFX, valor do cartão na testa do tênis (06), forma de subir os MP4 maiores que 7 MB.
+
+## 2026-12-17 (tarde): errata e entrega no Drive
+
+- A errata chegou depois do render. Rafael decidiu: "os de hoje pode deixar passar". Os finais de 2026-12-17 saíram pré-errata: o 01 tem contador em % na tela, e o 04 tem contador e a fala "Corta sessenta por cento". O spec pós-errata ficou no pacote para re-render.
+- MP4 no Drive resolvido com `drive_copy.sh`: 7/7 subiram com cerca de 6,8 MB.
+- Criados `drive_copy.sh`, `pospack.py` e a varredura de termos proibidos em `qa.py`. Testada contra o spec pré-errata, ela pegou o 01 (contador %) e o 04 (contador + fala), além da legenda de post.
+- SRT: quebra por frase (. ? ! ,) e divisão equilibrada até 32 caracteres. Sem isso, sobravam palavras órfãs ("meses?", "vez.").

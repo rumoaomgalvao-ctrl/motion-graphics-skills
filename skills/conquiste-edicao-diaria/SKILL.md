@@ -35,11 +35,13 @@ Workdir local: `~/conquiste-work/AAAA-MM-DD/` com `cenas/` (MP4 baixados do Driv
 2. `scripts/stt.sh <workdir>` transcreve cada cena com tempo por palavra. Confira cada fala contra `roteiros.md` e anote divergências.
 3. Escreva `spec.json` com o corte de cada reel (`cenas[].in/out`, `correcoes` de grafia, `hold` opcional). Rode `scripts/base.py <workdir> spec.json`.
 4. `scripts/layout_sheet.sh <workdir>` e **olhe** cada folha. Marque onde estão rosto, mãos e objeto principal ao longo do tempo.
-5. Escreva os elementos (copie `scripts/exemplo_elementos_2026_12_17.py` como modelo) e rode `scripts/overlay.py <workdir> spec.json [id]`.
-6. `scripts/capas.py <workdir> spec.json` e depois `scripts/qa.py <workdir>` (falha com código 1 se algo técnico quebrar).
+5. Escreva os elementos (copie `scripts/exemplo_elementos_2026_12_17_pos_errata.py` como modelo, nunca a versão pré-errata) e rode `scripts/overlay.py <workdir> spec.json [id]`.
+6. `scripts/capas.py <workdir> spec.json` e depois `scripts/qa.py <workdir>`. Ele falha com código 1 se algo técnico quebrar ou se aparecer termo proibido na tela, na fala ou na legenda de post. Reel com fala proibida que só se corrige com crédito recebe `"pendente"` no spec e vai para o relatório como pendente.
 7. Olhe todos os `contact-sheets/*.jpg`. Corrija e re-renderize só o reel afetado (`overlay.py ... <id>`). Repita até passar no QA do prompt mestre.
 8. Escreva `legendas-de-post.md` (texto exato do roteiro) e `relatorio-qa.md` (tabela, ordem de publicação, desvios, decisões para Rafael).
-9. Suba no Drive: `finais/`, `capas/`, `contact-sheets/`, relatórios. Arquivos grandes: ver `LICOES.md`.
+9. `scripts/drive_copy.sh <workdir>` gera em `finais-drive/` as cópias de entrega abaixo de 7 MB (2-pass, áudio do master copiado).
+10. `scripts/pospack.py <workdir>`, depois escreva `pos-producao/LEIA-ME.md` (onde está cada coisa, status da errata, pendências) e zipe `pos-producao_<data>.zip`.
+11. Suba no Drive: `finais/` (as cópias de `finais-drive/`, uma por chamada), `capas/`, `contact-sheets/`, relatórios e o zip de pós na pasta do dia. Não compartilhe com ninguém novo.
 
 ## 4. Spec de elementos (overlay.py)
 
