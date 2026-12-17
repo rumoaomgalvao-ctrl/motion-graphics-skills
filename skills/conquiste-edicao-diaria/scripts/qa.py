@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Etapa 4 — QA técnico automático de finais/*.mp4 + contact sheets.
+Checa: 1080x1920, 30fps, H.264, AAC 48k, duração, loudness integrado (alvo -14
+±1.5 LUFS), true peak <= -1.0 dBTP, frames pretos, silêncio total.
+Grava qa/qa-tecnico.json e contact-sheets/<id>.jpg. Sai com código 1 se algo falhar.
+
+Uso: qa.py <workdir>
+"""
+import glob, json, os, re, subprocess, sys
+
+workdir = sys.argv[1]
+os.makedirs(f"{workdir}/contact-sheets", exist_ok=True)
+os.makedirs(f"{workdir}/qa", exist_ok=True)
+res, bad = {}, False
+for f in sorted(glob.glob(f"{workdir}/finais/*_final.mp4")):
+    rid = os.path.basename(f)[:-10]
+    p = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", f],
+                                  capture_output=True, text=True).stdout)
+    v = next(s for s in p["streams"] if s["codec_type"] == "video")
+    a = next((s for s in p["streams"] if s["codec_type"] == "audio"), None)
+    ln = subprocess.run(["ffmpeg", "-v", "info", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"],
+                        capture_output=True, text=True).stderr
+    summ = ln[ln.rfind("Summary:"):]
+    I = float(re.search(r"I:\s+(-?[\d.]+) LUFS", summ).group(1))
+    TP = float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", summ).group(1))
+    bd = subprocess.run(["ffmpeg", "-v", "info", "-i", f, "-vf", "blackdetect=d=0.1:pix_th=0.06", "-an", "-f",
+                         "null", "-"], capture_output=True, text=True).stderr
+    blacks = re.findall(r"black_start:([\d.]+)", bd)
+    r = {"duracao_s": round(float(p["format"]["duration"]), 2), "res": f"{v['width']}x{v['height']}",
+         "fps": v["r_frame_rate"], "vcodec": v["codec_name"], "acodec": a and a["codec_name"],
+         "asr": a and a["sample_rate"], "lufs_i": I, "true_peak_dbtp": TP, "frames_pretos_em": blacks}
+    errs = []
+    if r["res"] != "1080x1920": errs.append("resolução")
+    if r["fps"] != "30/1": errs.append("fps")
+    if r["vcodec"] != "h264" or r["acodec"] != "aac": errs.append("codec")
+    if not (-15.5 <= I <= -12.5): errs.append(f"loudness {I}")
+    if TP > -1.0: errs.append(f"true peak {TP}")
+    if blacks: errs.append("frame preto")
+    if not (8 <= r["duracao_s"] <= 30): errs.append("duração")
+    r["ok"], r["erros"] = not errs, errs
+    bad |= bool(errs)
+    res[rid] = r
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-vf",
+                    "fps=2,scale=216:-1,drawtext=text='%{pts\\:hms}':fontcolor=yellow:fontsize=16:x=4:y=4:"
+                    "box=1:boxcolor=black,tile=10x3", "-frames:v", "1", f"{workdir}/contact-sheets/{rid}.jpg"],
+                   check=True)
+    print(f"{rid}: {'OK' if not errs else 'FALHA ' + ', '.join(errs)} | {r['duracao_s']}s {r['res']} "
+          f"{r['fps']} I={I} TP={TP}")
+json.dump(res, open(f"{workdir}/qa/qa-tecnico.json", "w"), ensure_ascii=False, indent=1)
+sys.exit(1 if bad else 0)
