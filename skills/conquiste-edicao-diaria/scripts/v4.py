@@ -20,7 +20,8 @@ COR = {
     "vilao": (124, 58, 237, 255), "sucesso": (47, 191, 113, 255), "preto": (0, 0, 0, 255),
     "marca": (255, 249, 236, 235),
 }
-TRACK = 0.02  # em
+TRACK = 0.035  # em (folga entre letras; o contorno grosso comia o respiro de 0.02)
+WORD_GAP = 0.22  # em extra em cada espaço entre palavras
 
 
 def cor(c):
@@ -50,9 +51,41 @@ def ease_out_back(x, s=2.2):
     return 1 + (s + 1) * x ** 3 + s * x ** 2
 
 
+def ease_in_out_cubic(x):
+    """acelera devagar e freia devagar (pedido Rafael 12-18: todo elemento se move assim)"""
+    x = max(0.0, min(1.0, x))
+    return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+
+
+# movimento padrão de TODO elemento: entra deslizando, deriva enquanto está na tela, sai deslizando.
+# Tudo com ease-in-out (senoide na deriva também acelera e freia devagar). Nada de back.out/pop.
+MOV = {"entra": 0.45, "sai": 0.35, "desloc": 56, "s0": 0.86, "deriva": 7, "periodo": 2.6, "respira": 0.025}
+_DIR = {"baixo": (0, 1), "cima": (0, -1), "esq": (-1, 0), "dir": (1, 0)}
+
+
+def movimento(t, t0, t1, de="baixo", fase=0.0):
+    """(alpha, escala, dx, dy) de um elemento visível entre t0 e t1"""
+    if t < t0 or t > t1:
+        return 0.0, 1.0, 0.0, 0.0
+    dur = max(0.05, t1 - t0)
+    en, sa = min(MOV["entra"], dur * 0.4), min(MOV["sai"], dur * 0.3)
+    ux, uy = _DIR.get(de, (0, 1))
+    pe = ease_in_out_cubic((t - t0) / en)
+    ps = ease_in_out_cubic((t1 - t) / sa) if t1 - t < sa else 1.0
+    a = min(pe, ps)
+    s = (MOV["s0"] + (1 - MOV["s0"]) * pe) * (0.92 + 0.08 * ps)
+    off = MOV["desloc"] * ((1 - pe) - 0.6 * (1 - ps))
+    w = 2 * math.pi * (t - t0) / MOV["periodo"]
+    dx = ux * off + MOV["deriva"] * 0.6 * math.sin(w * 0.73 + fase * 1.7)
+    dy = uy * off + MOV["deriva"] * math.sin(w + fase)
+    s *= 1 + MOV["respira"] * math.sin(w * 0.5 + fase)
+    return a, s, dx, dy
+
+
 def largura(txt, f):
-    """largura com tracking +0.02em"""
-    return sum(f.getlength(ch) for ch in txt) + TRACK * f.size * max(0, len(txt) - 1)
+    """largura com tracking TRACK e espaço entre palavras alargado por WORD_GAP"""
+    return (sum(f.getlength(ch) for ch in txt) + TRACK * f.size * max(0, len(txt) - 1)
+            + WORD_GAP * f.size * txt.count(" "))
 
 
 def texto(linhas, size, peso=900, fill="branco", stroke=12, stroke_fill="preto", destaque=None,
@@ -69,22 +102,32 @@ def texto(linhas, size, peso=900, fill="branco", stroke=12, stroke_fill="preto",
     w = int(max(ws) + 2 * pad)
     h = int(lh * (len(linhas) - 1) + (f.getbbox("Ágj")[3] - asc) + 2 * pad)
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    # posições de cada caractere (tracking + espaço de palavra largo)
+    pos = []
+    y = pad + base_top
+    for l, wl in zip(linhas, ws):
+        x = (w - wl) / 2 if align == "center" else pad
+        pals = l.split(" ")
+        for i, pal in enumerate(pals):
+            c = cor(cor_destaque) if norm(pal) in destaque else cor(fill)
+            for ch in pal:
+                pos.append((x, y, ch, c))
+                x += f.getlength(ch) + TRACK * size
+            if i < len(pals) - 1:
+                x += f.getlength(" ") + TRACK * size + WORD_GAP * size
+        y += lh
+    # 1º todos os contornos, depois todos os preenchimentos: o contorno de uma letra nunca
+    # cobre o miolo da vizinha (desenhar letra a letra com stroke fundia "COROA", "SEMPRE")
     for camada in (("sombra",) if sombra else ()) + ("texto",):
         lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)
-        y = pad + base_top
-        for l, wl in zip(linhas, ws):
-            x = (w - wl) / 2 if align == "center" else pad
-            for i, pal in enumerate(l.split(" ")):
-                c = cor(cor_destaque) if norm(pal) in destaque else cor(fill)
-                if camada == "sombra":
-                    c = (0, 0, 0, 255)
-                for ch in pal + (" " if i < len(l.split(" ")) - 1 else ""):
-                    ox, oy = (sombra[0], sombra[1]) if camada == "sombra" else (0, 0)
-                    d.text((x + ox, y + oy), ch, font=f, fill=c, stroke_width=stroke,
-                           stroke_fill=(0, 0, 0, 255) if camada == "sombra" else cor(stroke_fill))
-                    x += f.getlength(ch) + TRACK * size
-            y += lh
+        ox, oy = (sombra[0], sombra[1]) if camada == "sombra" else (0, 0)
+        if stroke:
+            sc = (0, 0, 0, 255) if camada == "sombra" else cor(stroke_fill)
+            for x, y, ch, c in pos:
+                d.text((x + ox, y + oy), ch, font=f, fill=sc, stroke_width=stroke, stroke_fill=sc)
+        for x, y, ch, c in pos:
+            d.text((x + ox, y + oy), ch, font=f, fill=(0, 0, 0, 255) if camada == "sombra" else c)
         if camada == "sombra":
             a = lay.getchannel("A").point(lambda v: v * sombra[2] // 255)
             lay.putalpha(a)

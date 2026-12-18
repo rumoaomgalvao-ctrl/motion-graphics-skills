@@ -20,6 +20,11 @@ Leia antes de editar. Acrescente uma entrada datada ao final de cada execução.
 - **Transcrição:** ElevenLabs Scribe (`stt.sh`) dá tempo por palavra confiável em pt-BR. Corrija a grafia via `correcoes` (ex.: "Calção" para "Caução", "Cê" para "Você").
 - **Loudness:** loudnorm em duas passadas para -14 LUFS e TP -1.5 deu de -12.9 a -14.2 LUFS e TP ≤ -1.4 em todos.
 
+- **Texto: traço de um caractere não pode cobrir o preenchimento do anterior.** Desenhar letra a letra com stroke fazia as letras se sobreporem (Rafael, 12-18). `v4.texto` desenha TODOS os contornos numa passada e TODOS os preenchimentos depois. Tracking 0.035em e WORD_GAP 0.22em por espaço. Confira em resolução cheia, não só no contact sheet.
+- **Use as folhas da marca no Drive** (03_elementos, 04_cartoes, 01_personagens etc.). Cada coisa que o personagem fala ganha seu "momento de brilhar" com um objeto recortado da folha (`stickers.py` + `sticker` no spec). Posicione fora de rosto, legenda (y≈1330), faixa inferior e coluna de ações. Valide com preview por sticker antes do render. Rostos: só PER-01..06; ELE-05/09/12 e CAR-05 só para objetos.
+- **Todo elemento se move, e com ease-in-out** (Rafael, 12-18): acelera devagar e freia devagar. Nada de pop back.out. `v4.movimento` faz o elemento entrar deslizando com escala 0.86→1, derivar em senoide e sair deslizando, e vale para chip, texto, balão, placar, barra, headline e sticker.
+- **Viradas de cena ganham transição** (`transicoes`): borrão horizontal de 4 quadros + flash creme leve, sem mexer em tempo ou áudio.
+
 ## 2026-12-18: pack 2 (SPEC v4: 01 Choque, herói 05, corte C01 Primo)
 
 - **SPEC v4 é outro estilo**: Archivo, headline só de 0 a 3 s, legenda de 1 a 3 palavras com impacto sozinho em dourado, marca fixa e capa com Vitinho recortado. Por isso nasceram `v4.py`, `render_v4.py`, `render_corte.py` e `capas_v4.py`. `overlay.py` (Inter) fica para o formato antigo.
