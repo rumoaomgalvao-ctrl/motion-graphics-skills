@@ -49,3 +49,14 @@ Leia antes de editar. Acrescente uma entrada datada ao final de cada execução.
 - MP4 no Drive resolvido com `drive_copy.sh`: 7/7 subiram com cerca de 6,8 MB.
 - Criados `drive_copy.sh`, `pospack.py` e a varredura de termos proibidos em `qa.py`. Testada contra o spec pré-errata, ela pegou o 01 (contador %) e o 04 (contador + fala), além da legenda de post.
 - SRT: quebra por frase (. ? ! ,) e divisão equilibrada até 32 caracteres. Sem isso, sobravam palavras órfãs ("meses?", "vez.").
+
+## 2026-12-18 — pack 2, rodada v7 (regerar 01/05/C01 com mapa de cenas aprovadas)
+- Usar SÓ o mapa de cenas aprovadas da spec; conferir bytes de cada asset contra o PACK-COMPLETO antes de montar. Saídas versionadas `_v2` sem tocar a v1 (`capas_v4.py` aceita `sufixo`, `drive_copy.sh` aceita `*_final_vN.mp4`).
+- faster-whisper costuma marcar a 1ª palavra em 0.0 s: medir o início real da fala com silencedetect e corrigir à mão palavras erradas no JSON de STT (ex.: "e o que" → "Eu").
+- Asset com silêncio digital no meio (05_04 piloto 5.53–6.49 s): duas entradas da mesma cena em `cenas` (corte seco interno) em vez de esticar.
+- Cena só de música (05_03, picos altos e corpo -38 LUFS): ganho puro não nivela, porque o limitador final come. Usar `af` por cena em `base.py` (compressor + limitador) mais `ganho_max` por cena; checar o LUFS por cena no final (regra: ≤ 3 dB entre cenas vizinhas).
+- `legenda` com `pop: false` (v7 proíbe pop que desloque a leitura).
+- Barra/rótulo nunca a menos de ~60 px da legenda (y1330): COFRINHO DA CHAVE subiu para y1190.
+- Capa v7: "Vitinho grande (frame da cena aprovada)" → `cena: {video, t, dy}` em `capas_v4.py` (quadro limpo, degradê no topo), sem PNG react.
+- Corte do Primo Pobre: o logo play do YouTube e a placa prateada ficam colados no boné. Com o gate v5/v7 (proibido logo/tarja, proibido blur/tarja/emoji) não há recorte possível → STOP e reportar, sem renderizar. Antes de montar um corte, verificar o gate do logo no bruto.
+- `render_corte.py` ainda tem react com idle/bob/pop e legenda sem voz; a v5/v7 proíbem os dois. Antes do próximo corte, criar modo v5: react travado (≤ 4 trocas em viradas semânticas, crossfade 80–120 ms), legenda só de fala real, asset da fala do Vitinho com chromakey e silêncio contínuo ≤ 0.60 s.

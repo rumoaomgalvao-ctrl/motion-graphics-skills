@@ -201,11 +201,14 @@ def _sprite_chunk(txt, chave, imp, size):
                  cor_destaque="amarelo", sombra=(0, 6, 153))
 
 
-def legenda_sprite(g, t, chaves, size=72):
-    """sprite do chunk ativo com pop (1.12->1.00 em 160ms; impacto 1.3->1.0)."""
+def legenda_sprite(g, t, chaves, size=72, pop=True):
+    """sprite do chunk ativo com pop (1.12->1.00 em 160ms; impacto 1.3->1.0).
+    pop=False: hard cut (SPEC v7: proibido pop que desloque a leitura)."""
     txt = " ".join(w["txt"] for w in g["words"])
     chave = next((norm(w["txt"]) for w in g["words"] if norm(w["txt"]) in chaves), "")
     im = _sprite_chunk(txt, chave, g["imp"], size)
+    if not pop:
+        return im
     p = ease_out_cubic((t - g["t0"]) / 0.16)
     s0 = 1.3 if g["imp"] else 1.12
     sc = s0 + (1 - s0) * p

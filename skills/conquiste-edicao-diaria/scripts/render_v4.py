@@ -53,7 +53,7 @@ def desenha(frame, el, t, groups):
             return
         for g in groups:
             if g["t0"] <= t < g["t1"]:
-                im = v4.legenda_sprite(g, t, el["_chaves"], el.get("size", 72))
+                im = v4.legenda_sprite(g, t, el["_chaves"], el.get("size", 72), pop=el.get("pop", True))
                 v4.cola(frame, im, 540, el.get("y", 1330))
                 return
         return

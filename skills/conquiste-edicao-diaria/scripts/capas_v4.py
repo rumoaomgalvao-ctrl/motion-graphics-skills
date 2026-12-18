@@ -5,7 +5,9 @@ creme #FFF9EC, 1 palavra dourada #F5B301, contorno 10, Vitinho grande recortado 
 
 Uso: capas_v4.py <workdir> <capas.json>
 capas.json: [{"id", "linhas": [..], "destaque": [..], "vitinho": "react/...png",
-              "fundo_video": "finais/..mp4", "fundo_t": 3.0}]
+              "fundo_video": "finais/..mp4", "fundo_t": 3.0,
+              "cena": {"video": "cenas/..mp4", "t": 3, "dy": 480, "zoom": 1.0}, "sufixo": "_v2"}]
+"cena" (v7) troca o PNG react por um quadro limpo da cena aprovada.
 Também gera <id>_capa_mini.png (270x480) para o teste de miniatura.
 """
 import json, os, subprocess, sys
@@ -34,11 +36,28 @@ def capa(workdir, c):
         if t.width - 2 * 24 <= 952 or size <= 80:
             break
         size -= 4
-    vit = limpa_react(f"{workdir}/{c['vitinho']}", 1120, corte=c.get("corte", 0.78))
-    v4.cola(bg, vit, 540, 1680 - vit.height + 60, "topo")
+    if c.get("cena"):
+        # v7: "Vitinho grande (frame da cena aprovada)": quadro limpo da cena, sem recorte,
+        # descido `dy` px e fundido no fundo por um degradê no topo
+        cn = c["cena"]
+        tmp = f"{workdir}/chk/_capa_cena.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(cn["t"]), "-i", f"{workdir}/{cn['video']}",
+                        "-frames:v", "1", tmp], check=True)
+        z = cn.get("zoom", 1.0)
+        fr = Image.open(tmp).convert("RGBA").resize((int(W * z), int(H * z)), Image.LANCZOS)
+        fr = fr.crop((int((fr.width - W) / 2 + cn.get("dx", 0)), 0, int((fr.width + W) / 2 + cn.get("dx", 0)), fr.height))
+        dy, fade = cn.get("dy", 480), cn.get("fade", 320)
+        m = Image.new("L", fr.size, 255)
+        for y in range(fade):
+            m.paste(int(255 * (y / fade) ** 1.4), (0, y, W, y + 1))
+        fr.putalpha(m)
+        bg.alpha_composite(fr.crop((0, 0, W, H - dy)), (0, dy))
+    else:
+        vit = limpa_react(f"{workdir}/{c['vitinho']}", 1120, corte=c.get("corte", 0.78))
+        v4.cola(bg, vit, 540, 1680 - vit.height + 60, "topo")
     v4.cola(bg, t, 540, 300, "topo")
     v4.cola(bg, v4.marca(), 64, 1508, "esq-topo")
-    out = f"{workdir}/finais/{c['id']}_capa.png"
+    out = f"{workdir}/finais/{c['id']}_capa{c.get('sufixo', '')}.png"
     bg.convert("RGB").save(out)
     bg.convert("RGB").resize((270, 480), Image.LANCZOS).save(f"{workdir}/chk/{c['id']}_capa_mini.png")
     return out, size
