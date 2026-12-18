@@ -25,8 +25,21 @@ def run(cmd):
     return r
 
 
+def scene_gain(path, t_in, t_out, alvo, gmax):
+    """ganho (dB) para levar o trecho da cena a `alvo` LUFS, limitado a +-gmax"""
+    r = subprocess.run(["ffmpeg", "-v", "info", "-ss", str(t_in), "-to", str(t_out), "-i", path, "-af",
+                        "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r)
+    if not m or float(m[-1]) < -60:
+        return 0.0, None
+    I = float(m[-1])
+    return max(-gmax, min(gmax, alvo - I)), I
+
+
 def build(workdir, reel):
     segs = reel["cenas"]
+    niv = reel.get("nivelar_cenas")  # ex.: {"alvo": -16, "ganho_max": 9}
+    reel["_niveis"] = []
     rid = reel["id"]
     os.makedirs(f"{workdir}/base", exist_ok=True)
     inputs, fv, fa = [], [], []
@@ -37,8 +50,13 @@ def build(workdir, reel):
             f"[{i}:v]trim={s['in']}:{s['out']},setpts=PTS-STARTPTS,"
             f"scale={W}:{H}:flags=lanczos,fps={FPS},setsar=1[v{i}]"
         )
+        g = 0.0
+        if niv:
+            g, I = scene_gain(f"{workdir}/cenas/{s['arquivo']}", s["in"], s["out"], s.get("alvo", niv["alvo"]),
+                              niv.get("ganho_max", 9))
+            reel["_niveis"].append({"cena": s["arquivo"], "lufs_antes": I, "ganho_db": round(g, 1)})
         fa.append(
-            f"[{i}:a]atrim={s['in']}:{s['out']},asetpts=PTS-STARTPTS,"
+            f"[{i}:a]atrim={s['in']}:{s['out']},asetpts=PTS-STARTPTS,volume={g:.2f}dB,"
             f"aresample=48000,afade=t=in:d=0.015,afade=t=out:st={dur-0.02:.3f}:d=0.02[a{i}]"
         )
     cat = "".join(f"[v{i}][a{i}]" for i in range(len(segs)))
@@ -79,7 +97,7 @@ def build(workdir, reel):
         if k in fixes:
             punct = re.findall(r"[.,!?…]+$", w["text"])
             w["text"] = fixes[k] + (punct[0] if punct else "")
-    json.dump({"duracao": round(off, 3), "palavras": words}, open(f"{workdir}/base/{rid}_palavras.json", "w"),
+    json.dump({"duracao": round(off, 3), "palavras": words, "niveis_cena": reel.get("_niveis", [])}, open(f"{workdir}/base/{rid}_palavras.json", "w"),
               ensure_ascii=False, indent=1)
     return out, off
 
@@ -92,3 +110,5 @@ if __name__ == "__main__":
             continue
         out, d = build(workdir, reel)
         print(f"{reel['id']}: {d:.2f}s -> {out}")
+        for n in reel.get("_niveis", []):
+            print(f"   {n['cena']}: {n['lufs_antes']} LUFS, ganho {n['ganho_db']:+} dB")

@@ -43,6 +43,20 @@ Workdir local: `~/conquiste-work/AAAA-MM-DD/` com `cenas/` (MP4 baixados do Driv
 10. `scripts/pospack.py <workdir>`, depois escreva `pos-producao/LEIA-ME.md` (onde está cada coisa, status da errata, pendências) e zipe `pos-producao_<data>.zip`.
 11. Suba no Drive: `finais/` (as cópias de `finais-drive/`, uma por chamada), `capas/`, `contact-sheets/`, relatórios e o zip de pós na pasta do dia. Não compartilhe com ninguém novo.
 
+## 3b. Pack no formato SPEC v4 (desde 2026-12-18)
+
+Quando o pack trouxer `SPEC-TECNICA-CLAUDE-CODE-v4.md`, ela prevalece sobre os briefs e o pipeline muda. O escopo vem do `PACK-COMPLETO.txt`: item do escopo que faltar deixa o pack PARCIAL.
+
+- Fonte Archivo 800/900 local: `npm pack @fontsource/archivo`, com os `.woff2` latin em `ARCHIVO_DIR` (padrão `~/conquiste-work/fonts`, exporte a variável se o HOME não for o do workdir). O GitHub raw dá 403 pelo proxy.
+- Gerados (40-60 s, um take por cena, corte seco na fala): use `spec.json` com `nivelar_cenas` (`{"alvo": -16, "ganho_max": 9}`, com `alvo` por cena para cena muda), depois rode `base.py`. Em seguida, `render_v4.py <workdir> spec.json`, com os elementos em `reels[].v4`: `headline`, `legenda` (y1330, `chaves`, `impacto`), `marca`, `chip` (`riscar_em`, `carimbo_em`), `placar`, `texto`, `balao`, `coracao` e `barra`. O modelo está em `exemplos/spec_v4_2026_12_18.json`.
+- Corte React (fonte em cima, Vitinho embaixo):
+  - `stt-bruto/<fonte>.json`: Scribe ou faster-whisper local.
+  - `stt-bruto/faces.json`: Haar do opencv **4.x**. No 5.x o `CascadeClassifier` saiu.
+  - `corte.json` (modelo em `exemplos/corte_2026_12_18.json`), depois rode `render_corte.py <workdir> corte.json`.
+  - O `corte.json` define os trechos, a compressão de pausa, a faixa proibida (tarja queimada), o punch, os números falados, os reacts, a pausa, a fala final e a pergunta binária.
+- Capas: `capas_v4.py <workdir> capas.json` (Vitinho recortado + título 104 px, 1 palavra dourada). Também gera a miniatura 270x480 em `chk/`.
+- QA: `qa.py` lê `duracao` [min, max] e `silencio_ok` por reel (inclusive de `corte*.json`). Ele mede LRA e silêncio acima de 0,6 s, e o contact sheet sai a cada 5 s em 4x3, 270x480. Meça também o nível por cena (diferença acima de 3 dB entre falas reprova).
+
 ## 4. Spec de elementos (overlay.py)
 
 Coordenadas no canvas 1080x1920, `x`/`y` = centro. Tempos em segundos ou ancorados na fala: `"w:palavra"`, `"w:palavra#2"` (2ª ocorrência), `"w:palavra:fim"`, `"w:palavra+0.3"`, `"fim"`.
