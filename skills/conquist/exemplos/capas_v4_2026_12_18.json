@@ -1,5 +1,0 @@
-[
- {"id": "01_choque-assinaturas", "linhas": ["TEU SALÁRIO", "SOME SOZINHO?"], "destaque": ["SOME"], "vitinho": "react/REACT-01-chocado_alpha.png", "fundo_video": "finais/01_choque-assinaturas_final.mp4", "fundo_t": 16},
- {"id": "05_microdrama-caderno", "linhas": ["A MÃE ACHOU", "O CADERNO"], "destaque": ["CADERNO"], "vitinho": "react/REACT-04-pensando_alpha.png", "fundo_video": "finais/05_microdrama-caderno_final.mp4", "fundo_t": 24},
- {"id": "C01_primo-alugar-ou-comprar", "linhas": ["ALUGAR OU", "COMPRAR?"], "destaque": ["COMPRAR?"], "vitinho": "react/REACT-05-apontando_alpha.png", "fundo_video": "finais/C01_primo-alugar-ou-comprar_final.mp4", "fundo_t": 8}
-]
