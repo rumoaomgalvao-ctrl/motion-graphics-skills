@@ -1,0 +1,85 @@
+{
+ "id": "C02_primo-vistoria-chave",
+ "bruto": "cortes/C02_cru.mp4",
+ "palavras": "stt_m/C02_fonte.json",
+ "crop": [
+  698,
+  720,
+  180,
+  0
+ ],
+ "trecho": [
+  0.26,
+  38.0
+ ],
+ "pausa_max": 0.3,
+ "pausa_alvo": 0.16,
+ "correcoes": {
+  "imóvel": "móvel"
+ },
+ "headline": {
+  "linhas": [
+   "ANTES DE PEGAR",
+   "A CHAVE..."
+  ],
+  "destaque": [
+   "A",
+   "CHAVE"
+  ]
+ },
+ "chaves": [
+  "vistoria",
+  "chave",
+  "garantia",
+  "assembleia",
+  "condomínio"
+ ],
+ "punch": [
+  {
+   "w": "w:tudo",
+   "pico": 1.05
+  },
+  {
+   "w": "w:chave.",
+   "pico": 1.05
+  }
+ ],
+ "reacts": [
+  {
+   "img": "react/REACT-01-chocado_alpha.png"
+  },
+  {
+   "img": "react/REACT-02-concordando_alpha.png",
+   "w": "w:ver"
+  },
+  {
+   "img": "react/REACT-05-apontando_alpha.png",
+   "w": "w:pegar"
+  },
+  {
+   "img": "react/REACT-04-pensando_alpha.png",
+   "w": "w:vistoria,"
+  }
+ ],
+ "voz": {
+  "video": "fala-final/C02.mp4",
+  "palavras": "stt_m/C02_voz.json",
+  "texto": "Papo reto, cria: chave sem vistoria é problema com teu nome. Tu confere tudo ou assina no escuro?",
+  "palavras_tempo": "stt/C02_voz.json"
+ },
+ "pergunta": {
+  "linhas": [
+   "VISTORIA OU",
+   "CONFIANÇA?"
+  ],
+  "destaque": [
+   "CONFIANÇA?"
+  ]
+ },
+ "credito": "Fonte: Primo Pobre (YouTube)",
+ "credito_2l": [
+  "Fonte: Primo Pobre",
+  "(YouTube)"
+ ],
+ "palavras_tempo": "stt/C02_fonte.json"
+}

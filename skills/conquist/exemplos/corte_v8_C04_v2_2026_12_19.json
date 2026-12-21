@@ -1,0 +1,90 @@
+{
+ "id": "C04_mepoupe-maior-erro",
+ "bruto": "cortes/C04_cru.mp4",
+ "palavras": "stt_m/C04_fonte.json",
+ "crop": [
+  698,
+  720,
+  611,
+  0
+ ],
+ "trecho": [
+  0.36,
+  31.5
+ ],
+ "pausa_max": 0.3,
+ "pausa_alvo": 0.16,
+ "nao_comprimir": [
+  [
+   22.0,
+   25.6
+  ]
+ ],
+ "headline": {
+  "linhas": [
+   "SAIR DE CASA",
+   "NA LOUCA?"
+  ],
+  "destaque": [
+   "NA",
+   "LOUCA?"
+  ]
+ },
+ "chaves": [
+  "louca",
+  "erro",
+  "contas",
+  "dinheiro"
+ ],
+ "punch": [
+  {
+   "w": "w:louca.",
+   "pico": 1.05
+  }
+ ],
+ "reacts": [
+  {
+   "img": "react/REACT-01-chocado_alpha.png"
+  },
+  {
+   "img": "react/REACT-04-pensando_alpha.png",
+   "w": "w:louca."
+  },
+  {
+   "img": "react/REACT-01-chocado_alpha.png",
+   "w": "w:quantas"
+  },
+  {
+   "img": "react/REACT-05-apontando_alpha.png",
+   "w": "w:só"
+  }
+ ],
+ "voz": {
+  "video": "fala-final/C04.mp4",
+  "palavras": "stt_m/C04_voz.json",
+  "texto": "Sair na louca é cilada, cria. Tu tá montando o plano ou só fugindo de casa?",
+  "palavras_tempo": "stt/C04_voz.json"
+ },
+ "pergunta": {
+  "linhas": [
+   "PLANO OU",
+   "LOUCURA?"
+  ],
+  "destaque": [
+   "LOUCURA?"
+  ]
+ },
+ "credito": "Fonte: Me Poupe! (YouTube)",
+ "credito_2l": [
+  "Fonte: Me Poupe!",
+  "(YouTube)"
+ ],
+ "palavras_tempo": "stt/C04_fonte.json",
+ "excisao": [
+  {
+   "de": 22.46,
+   "ate": 25.49,
+   "xf": 0.02
+  }
+ ]
+}

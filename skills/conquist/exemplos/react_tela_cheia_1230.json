@@ -1,0 +1,359 @@
+{
+ "id": "1230",
+ "nome": "Corte-1230_tamiris_tela-cheia_v2",
+ "bruto": "cortes/1230.mp4",
+ "stt": "stt/1230.json",
+ "folha": "react/REACT-folha-5-emocoes_chroma.webp",
+ "a": 0.14,
+ "b": 39.56,
+ "amb": [
+  35.62,
+  36.76
+ ],
+ "pausas": [
+  [
+   10.39,
+   11.2
+  ],
+  [
+   20.11,
+   20.77
+  ],
+  [
+   23.25,
+   23.7
+  ],
+  [
+   29.92,
+   30.4
+  ],
+  [
+   35.45,
+   36.86
+  ]
+ ],
+ "hold": 1.2,
+ "credito": "Fonte: Tamiris Geórgia (YouTube)",
+ "icones": [
+  [
+   "condominio",
+   21.9
+  ],
+  [
+   "lazer",
+   26.92
+  ],
+  [
+   "garagem",
+   28.36
+  ],
+  [
+   "quartos",
+   33.5
+  ]
+ ],
+ "legendas": [
+  [
+   0.14,
+   0.62,
+   "COMO EU TINHA"
+  ],
+  [
+   0.62,
+   1.22,
+   "FALADO ANTES"
+  ],
+  [
+   1.3,
+   1.7,
+   "EU GANHO"
+  ],
+  [
+   1.7,
+   2.62,
+   "R$ 1.100"
+  ],
+  [
+   2.78,
+   3.76,
+   "COM OS DESCONTOS"
+  ],
+  [
+   3.76,
+   4.62,
+   "DOS IMPOSTOS"
+  ],
+  [
+   4.62,
+   5.58,
+   "FICA"
+  ],
+  [
+   5.86,
+   7.0,
+   "R$ 1.045"
+  ],
+  [
+   7.14,
+   7.9,
+   "R$ 1.050"
+  ],
+  [
+   7.98,
+   8.62,
+   "MAIS OU MENOS"
+  ],
+  [
+   8.7,
+   9.14,
+   "NÃO TÔ LEMBRANDO"
+  ],
+  [
+   9.14,
+   9.8,
+   "EXATAMENTE"
+  ],
+  [
+   9.8,
+   10.42,
+   "QUANTO É"
+  ],
+  [
+   11.2,
+   11.72,
+   "E AÍ"
+  ],
+  [
+   11.96,
+   12.62,
+   "HOJE"
+  ],
+  [
+   12.62,
+   13.14,
+   "DE ALUGUEL"
+  ],
+  [
+   13.14,
+   13.42,
+   "EU PAGO"
+  ],
+  [
+   13.42,
+   14.6,
+   "R$ 360"
+  ],
+  [
+   14.74,
+   15.32,
+   "PORQUE É"
+  ],
+  [
+   15.54,
+   16.9,
+   "R$ 780"
+  ],
+  [
+   17.12,
+   17.9,
+   "DIVIDIDO ENTRE"
+  ],
+  [
+   17.9,
+   18.58,
+   "DUAS PESSOAS"
+  ],
+  [
+   18.58,
+   18.98,
+   "FICA"
+  ],
+  [
+   18.98,
+   20.14,
+   "R$ 360"
+  ],
+  [
+   20.77,
+   21.34,
+   "ISSO"
+  ],
+  [
+   21.34,
+   21.8,
+   "EU MORO EM"
+  ],
+  [
+   21.8,
+   22.4,
+   "UM CONDOMÍNIO"
+  ],
+  [
+   22.4,
+   23.28,
+   "FECHADO"
+  ],
+  [
+   23.7,
+   24.24,
+   "ONDE A GENTE"
+  ],
+  [
+   24.24,
+   25.45,
+   "TEM QUADRA"
+  ],
+  [
+   25.5,
+   25.84,
+   "ONDE A GENTE"
+  ],
+  [
+   25.84,
+   26.36,
+   "TEM VÁRIAS"
+  ],
+  [
+   26.36,
+   27.8,
+   "COISAS PRA LAZER"
+  ],
+  [
+   28.05,
+   29.94,
+   "TEM GARAGEM"
+  ],
+  [
+   30.42,
+   31.6,
+   "É NO TÉRREO"
+  ],
+  [
+   31.84,
+   32.24,
+   "ENTÃO ASSIM"
+  ],
+  [
+   32.24,
+   32.66,
+   "É UM APARTAMENTO"
+  ],
+  [
+   32.66,
+   33.36,
+   "MUITO BOM"
+  ],
+  [
+   33.42,
+   34.24,
+   "TEM 2 QUARTOS"
+  ],
+  [
+   34.34,
+   35.48,
+   "ENTÃO É ALGO"
+  ],
+  [
+   36.86,
+   38.0,
+   "RAZOAVELMENTE BEM"
+  ],
+  [
+   38.0,
+   38.44,
+   "E EU VIVO"
+  ],
+  [
+   38.44,
+   38.96,
+   "MUITO BEM"
+  ],
+  [
+   38.96,
+   39.56,
+   "COM ISSO"
+  ]
+ ],
+ "crop_x": 506,
+ "reacts": [
+  [
+   "pensando",
+   null
+  ],
+  [
+   "rindo",
+   8.62
+  ],
+  [
+   "pensando",
+   11.2
+  ],
+  [
+   "chocado",
+   13.42
+  ],
+  [
+   "pensando",
+   17.12
+  ],
+  [
+   "concordando",
+   21.34
+  ],
+  [
+   "apontando",
+   25.84
+  ],
+  [
+   "concordando",
+   28.6
+  ],
+  [
+   "chocado",
+   33.42
+  ],
+  [
+   "rindo",
+   36.86
+  ],
+  [
+   "apontando",
+   -1
+  ]
+ ],
+ "headlines": [
+  {
+   "linhas": [
+    "GANHANDO R$ 1.100",
+    "EM 2021..."
+   ],
+   "destaque": [
+    "R$ 1.100"
+   ],
+   "t": null,
+   "dura": 4.4
+  },
+  {
+   "linhas": [
+    "R$ 360 EM APÊ",
+    "DE 2 QUARTOS?"
+   ],
+   "destaque": [
+    "R$ 360"
+   ],
+   "t": 13.42,
+   "dura": 4.2
+  },
+  {
+   "linhas": [
+    "E A TAMIRIS",
+    "QUE METEU ESSA?"
+   ],
+   "destaque": [
+    "TAMIRIS"
+   ],
+   "t": "fim",
+   "dura": 9
+  }
+ ]
+}
