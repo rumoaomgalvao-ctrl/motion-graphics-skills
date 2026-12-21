@@ -1,0 +1,339 @@
+{
+ "id": "0900",
+ "nome": "Corte-0900_nath_tela-cheia_v1",
+ "bruto": "cortes/0900.mp4",
+ "stt": "stt/0900.json",
+ "folha": "react/REACT-folha-5-emocoes_chroma.webp",
+ "a": 0.0,
+ "b": 34.6,
+ "amb": [
+  12.76,
+  12.98
+ ],
+ "pausas": [
+  [
+   9.53,
+   9.9
+  ],
+  [
+   12.72,
+   13.1
+  ],
+  [
+   14.2,
+   15.14,
+   0.18
+  ],
+  [
+   15.98,
+   16.45
+  ],
+  [
+   17.62,
+   18.1
+  ],
+  [
+   20.95,
+   21.33
+  ]
+ ],
+ "hold": 1.5,
+ "credito": "Fonte: Me Poupe! (YouTube)",
+ "icones": [],
+ "legendas": [
+  [
+   0.0,
+   0.58,
+   "AQUILO QUE NINGUÉM"
+  ],
+  [
+   0.58,
+   1.32,
+   "NUNCA MOSTROU"
+  ],
+  [
+   1.32,
+   2.04,
+   "PORQUE NINGUÉM NUNCA"
+  ],
+  [
+   2.04,
+   2.68,
+   "ACREDITOU QUE"
+  ],
+  [
+   2.68,
+   3.3,
+   "O POBRE PODIA"
+  ],
+  [
+   3.3,
+   3.88,
+   "INVESTIR"
+  ],
+  [
+   4.2,
+   5.5,
+   "E PRA MIM"
+  ],
+  [
+   5.54,
+   6.76,
+   "CRESCER PATRIMÔNIO"
+  ],
+  [
+   6.76,
+   7.36,
+   "É UM DIREITO"
+  ],
+  [
+   7.36,
+   8.2,
+   "DE TODO MUNDO"
+  ],
+  [
+   8.58,
+   9.55,
+   "ACONTECE QUE O"
+  ],
+  [
+   9.9,
+   10.96,
+   "MERCADO FINANCEIRO"
+  ],
+  [
+   10.96,
+   11.74,
+   "SEMPRE EXPLOROU"
+  ],
+  [
+   11.74,
+   12.72,
+   "OS MAIS POBRES"
+  ],
+  [
+   13.1,
+   14.2,
+   "PELA ÓTICA"
+  ],
+  [
+   15.14,
+   15.98,
+   "DO DEVEDOR"
+  ],
+  [
+   16.45,
+   17.62,
+   "ENTÃO, PRO BANCO"
+  ],
+  [
+   18.1,
+   18.58,
+   "POBRE"
+  ],
+  [
+   18.58,
+   19.52,
+   "SÓ PODE DEVER"
+  ],
+  [
+   19.58,
+   20.32,
+   "POBRE NÃO PODE"
+  ],
+  [
+   20.32,
+   20.95,
+   "INVESTIR"
+  ],
+  [
+   21.33,
+   21.7,
+   "E EU SEMPRE"
+  ],
+  [
+   21.7,
+   22.68,
+   "FUI CONTRA ISSO"
+  ],
+  [
+   22.74,
+   23.32,
+   "ENTÃO POR ISSO"
+  ],
+  [
+   23.32,
+   23.66,
+   "QUE A MINHA"
+  ],
+  [
+   23.66,
+   24.5,
+   "VISÃO SEMPRE É"
+  ],
+  [
+   24.8,
+   25.16,
+   "VOCÊ PODE"
+  ],
+  [
+   25.16,
+   26.0,
+   "INVESTIR SIM"
+  ],
+  [
+   26.1,
+   26.72,
+   "E VOCÊ"
+  ],
+  [
+   26.72,
+   27.16,
+   "PODE ESTAR"
+  ],
+  [
+   27.16,
+   28.3,
+   "DO OUTRO LADO"
+  ],
+  [
+   28.55,
+   29.94,
+   "DOS JUROS COMPOSTOS"
+  ],
+  [
+   30.05,
+   30.32,
+   "DO LADO"
+  ],
+  [
+   30.32,
+   31.14,
+   "DE QUEM GANHA"
+  ],
+  [
+   31.14,
+   31.36,
+   "E NÃO DO"
+  ],
+  [
+   31.36,
+   31.9,
+   "LADO DE QUEM"
+  ],
+  [
+   31.9,
+   32.3,
+   "PAGA"
+  ],
+  [
+   32.34,
+   32.88,
+   "PRA QUE FICAR"
+  ],
+  [
+   32.88,
+   33.68,
+   "ENRIQUECENDO"
+  ],
+  [
+   34.02,
+   34.6,
+   "BANQUEIRO?"
+  ]
+ ],
+ "crop_x": 400,
+ "reacts": [
+  [
+   "pensando",
+   null
+  ],
+  [
+   "concordando",
+   4.2
+  ],
+  [
+   "pensando",
+   8.58
+  ],
+  [
+   "chocado",
+   10.96
+  ],
+  [
+   "apontando",
+   16.45
+  ],
+  [
+   "rindo",
+   18.1
+  ],
+  [
+   "concordando",
+   21.33
+  ],
+  [
+   "apontando",
+   24.8
+  ],
+  [
+   "pensando",
+   28.55
+  ],
+  [
+   "concordando",
+   30.32
+  ],
+  [
+   "chocado",
+   32.34
+  ],
+  [
+   "apontando",
+   -1
+  ]
+ ],
+ "headlines": [
+  {
+   "linhas": [
+    "O SISTEMA QUER",
+    "TE VER DEVENDO?"
+   ],
+   "destaque": [
+    "DEVENDO?"
+   ],
+   "t": null,
+   "dura": 4.4
+  },
+  {
+   "linhas": [
+    "QUEM GANHA OU",
+    "QUEM PAGA JUROS?"
+   ],
+   "destaque": [
+    "PAGA"
+   ],
+   "t": 18.1,
+   "dura": 4.2
+  },
+  {
+   "linhas": [
+    "JÁ INVESTE OU",
+    "PAGA JURO?"
+   ],
+   "destaque": [
+    "INVESTE"
+   ],
+   "t": "fim",
+   "dura": 9,
+   "tam": 100
+  }
+ ],
+ "crops": [
+  [
+   7.9667,
+   9.1,
+   480
+  ]
+ ]
+}

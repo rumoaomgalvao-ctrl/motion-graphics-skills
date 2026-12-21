@@ -46,6 +46,9 @@ O split (fonte em cima, Vitinho embaixo num fundo escuro) foi **rejeitado**. Mes
 | Crédito | @ e "Fonte: Nome (YouTube)", 25 px, à direita, y≈1500 |
 | Movimento | Tudo com ease-in-out (`ez`): acelera devagar e freia devagar |
 | Emenda de pausa | Escolhe o par de quadros com o rosto mais parecido (`emendas`) e passa por fluxo óptico (`morfa`). Dissolve simples deixa rosto dobrado |
+| Plano de corte | Se a fonte troca de câmera, use `crops: [[ini, fim, crop_x]]` pra centralizar o outro rosto. Modelo: `exemplos/react_tela_cheia_0900.json` |
+| Tropeço de fala | Pausa com 3º valor (`[ini, fim, 0.18]`) tira a palavra repetida |
+| Último quadro | Escolha `b` antes de piscada ou troca de plano: ele congela no fecho |
 
 Passo a passo:
 
@@ -65,6 +68,7 @@ A fonte vem na pasta `fonts/` da skill (Montserrat, licença OFL). Pesquisa por 
 - Corte que faz o rosto pular foi reprovado. Combine o enquadramento dos rostos ou suavize a passagem.
 - O primeiro quadro já traz headline, personagem e legenda.
 - Sobra 0,1 s de áudio no fim antes de codificar, porque o AAC come cerca de 57 ms da cauda.
+- **Vídeo não sobe mais no Drive** (Rafael, 2026-12-21): vai para o GitHub, só em repositório **privado**. Repositório público equivale a publicar sem aprovação. Se não houver repositório privado definido pelo Rafael, entregue no chat e pergunte. Isto prevalece sobre qualquer passo abaixo que mande subir MP4 no Drive; relatórios e textos seguem no Drive.
 - Conector do Drive: até 7,5 MB por arquivo, um por chamada.
 
 ## 3. Pipeline (comando por etapa, idempotente)

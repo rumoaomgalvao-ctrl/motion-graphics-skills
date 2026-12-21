@@ -5,12 +5,12 @@
 Uso: react_tela_cheia.py <workdir> <cfg.json> [--quadros t,t,..] [--fonte montserrat] [--saida nome.mp4]
 Tempos do JSON são da FONTE (segundos do bruto); o script remapeia depois de encurtar as pausas.
 Tudo entra e sai com ease-in-out (ez). FONTES_DIR = pasta com <fonte>-latin-<peso>-normal.woff2."""
-import argparse, json, os, re, subprocess, unicodedata
+import argparse, json, multiprocessing as mp, os, re, subprocess, unicodedata
 from functools import lru_cache
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, FPS = 1080, 1920, 30
-FD = os.environ.get("FONTES_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts"))
+FD = os.environ.get("FONTES_DIR", os.path.expanduser("~/conquiste-work/fonts"))
 AM, BR, PT = (255,206,0,255), (255,255,255,255), (0,0,0,255)
 FAM = "montserrat"
 # folha oficial REACT-folha-5-emocoes_chroma (2288x1088): janela x de cada pose
@@ -112,11 +112,12 @@ def emendas(video, x0, pausas):
     """pra cada pausa, escolhe onde sair e onde voltar pelo par de quadros mais parecido (rosto no mesmo lugar), sobrando no máx. 0,36 s de respiro"""
     F = np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",video,"-vf",f"fps={FPS},crop=406:720:{x0}:0,scale=102:180,format=gray","-f","rawvideo","-"],capture_output=True,check=True).stdout,np.uint8).reshape(-1,180,102).astype(np.float32)
     out = []
-    for p, q in pausas:
+    for p, q, *mx in pausas:      # 3º valor opcional = respiro máximo (use .18 pra tirar um tropeço de fala)
+        lim = mx[0] if mx else .36
         i0, i1 = round((p+.05)*FPS), round((q-.05)*FPS); best = None
         for i in range(i0, i1):
             for j in range(i+1, i1+1):
-                if (i-i0+i1-j)/FPS+.10 > .36: continue
+                if (i-i0+i1-j)/FPS+.10 > lim: continue
                 c = np.abs(F[i]-F[min(j,len(F)-1)]).mean()+.12*(i-i0+i1-j)
                 if best is None or c < best[0]: best = (c,i/FPS,j/FPS)
         out.append(best)
@@ -137,6 +138,9 @@ def palavras(txt, a, b, stt):
         c = [w["start"] for w in stt if norm(w["text"]) == norm(p) and max(a,out[-1][1]+.06 if out else a) <= w["start"] < b-.04] if i else []
         out.append((p, a if not i else (c[0] if c else max(t,out[-1][1]+.06)))); t = out[-1][1]+(b-a)*(len(norm(p))+1.5)/tot
     return out
+
+_Q = None
+def _qi(i): return _Q(i)
 
 def main():
     global FAM
@@ -172,6 +176,12 @@ def main():
         sh(["ffmpeg","-v","error","-y","-i",f"{tmp}/mix.wav","-af",f"volume={g:.2f}dB,aresample=192000,alimiter=limit=0.80:level=disabled:attack=3:release=60,aresample=48000,apad=pad_dur=0.1",f"{tmp}/audio.wav"])
     x0 = c["crop_x"]; raw = subprocess.run(["ffmpeg","-v","error","-i",fonte_v,"-vf",f"fps={FPS},format=rgb24,crop=406:720:{x0}:0","-f","rawvideo","-pix_fmt","rgb24","-"],capture_output=True,check=True).stdout
     F = np.frombuffer(raw,np.uint8).reshape(-1,720,406,3); src = lambda x: F[min(len(F)-1,int(round(x*FPS)))]
+    if c.get("crops"):                                             # [[ini, fim, crop_x]]: plano de corte com o rosto em outro lugar
+        F = F.copy()
+        for a_,b_,x_ in c["crops"]:
+            i_, n_ = round(a_*FPS), round(b_*FPS)-round(a_*FPS)
+            r_ = subprocess.run(["ffmpeg","-v","error","-i",fonte_v,"-vf",f"fps={FPS},format=rgb24,crop=406:720:{x_}:0,select='between(n,{i_},{i_+n_-1})'","-vsync","0","-f","rawvideo","-pix_fmt","rgb24","-"],capture_output=True,check=True).stdout
+            F[i_:i_+n_] = np.frombuffer(r_,np.uint8).reshape(-1,720,406,3)
     fim_src = segs[-1]["a"]+(segs[-1]["n"]-1)/FPS
     # sombreado sutil em cima e embaixo só pra texto/recorte lerem
     y = np.arange(H,dtype=np.float32); sb = 1-.34*np.clip((520-y)/520,0,1)-.42*np.clip((y-1080)/600,0,1); sb = sb[:,None,None]
@@ -229,6 +239,9 @@ def main():
         S = Image.new("RGB",(405*len(ims),720)); [S.paste(q.resize((405,720),Image.LANCZOS),(405*i,0)) for i,q in enumerate(ims)]; S.save(f"{wd}/chk/tc_{k}_{FAM}.jpg",quality=90)
         print({x:log[x] for x in ("duracao","reacts","headlines","icones")}); return
     pr = subprocess.Popen(["ffmpeg","-v","error","-n","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-framerate",str(FPS),"-i","-","-i",f"{tmp}/audio.wav","-map","0:v","-map","1:a","-c:v","libx264","-threads","2","-profile:v","high","-level","4.1","-pix_fmt","yuv420p","-crf","17","-preset","medium","-c:a","aac","-b:a","192k","-frames:v",str(nfr),"-t",f"{nfr/FPS:.4f}","-movflags","+faststart",out],stdin=subprocess.PIPE)
-    for i in range(nfr): pr.stdin.write(quadro(i/FPS).tobytes())
+    global _Q; _Q = lambda i: quadro(i/FPS).tobytes(); cv2.setNumThreads(1)
+    with mp.get_context("fork").Pool(max(1,(os.cpu_count() or 2)-1)) as pool:   # quadros em paralelo, gravados em ordem
+        for b0 in range(0,nfr,60):
+            for q in pool.map(_qi,range(b0,min(nfr,b0+60)),chunksize=4): pr.stdin.write(q)
     pr.stdin.close(); assert pr.wait() == 0; print(out,log["duracao"])
 if __name__ == "__main__": main()

@@ -121,3 +121,11 @@ Leia antes de editar. Acrescente uma entrada datada ao final de cada execução.
 - **Use as folhas da marca no Drive** (03_elementos, 04_cartoes, 01_personagens etc.). Cada coisa que o personagem fala ganha seu "momento de brilhar" com um objeto recortado da folha (`stickers.py` + `sticker` no spec). Posicione fora de rosto, legenda (y≈1330), faixa inferior e coluna de ações. Valide com preview por sticker antes do render. Rostos: só PER-01..06; ELE-05/09/12 e CAR-05 só para objetos.
 - **Todo elemento se move, e com ease-in-out** (Rafael, 12-18): acelera devagar e freia devagar. Nada de pop back.out. `v4.movimento` faz o elemento entrar deslizando com escala 0.86→1, derivar em senoide e sair deslizando, e vale para chip, texto, balão, placar, barra, headline e sticker.
 - **Viradas de cena ganham transição** (`transicoes`): borrão horizontal de 4 quadros + flash creme leve, sem mexer em tempo ou áudio.
+
+## 2026-12-21 (noite): corte 09:00 Nath em tela cheia
+- **Falta de FALA final não trava o corte.** Com o bruto no Drive, monte o react sem fala e avise o desvio.
+- **Plano de corte na fonte** (entrevistador, 8,0 a 9,1 s): o rosto saía do quadro com o crop fixo. `crops` por trecho resolve; ache os limites com `select='gt(scene,0.2)'` a 30 fps.
+- **Confira os últimos 20 quadros antes de fixar `b`.** A fonte trocava de plano em 34,60 s e ela piscava antes; o congelado do fecho sairia de olho fechado.
+- **Tropeço de fala** ("pela ótica da... do devedor"): pausa com respiro máximo de 0,18 s tirou o "da" sem buraco.
+- O render agora monta quadros em paralelo (35 s de vídeo em cerca de 2 min com 4 núcleos).
+- **Entrega:** vídeo vai para o GitHub privado, não para o Drive. Os repositórios da sessão eram públicos: conferir `visibility` antes de subir.
