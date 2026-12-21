@@ -1,5 +1,6 @@
 ---
 name: pare-com-isso
+model: opus
 description: Produz vídeos da série @pare.com.isso (Ciência dos Vícios) na FORMA DEFINITIVA de 21/12/2026 — pack do Drive → roteiro travado com hash → composição só com a biblioteca src/efeitos (Remotion) → bateria de QA frame a frame → entrega versionada no Drive/GitHub — e aprende a cada execução (aprendizados.md). Use quando o usuário digitar /pare-com-isso, pedir "o próximo vídeo/lote do Pare com isso", "recompor/re-auditar o vídeo-modelo" ou qualquer produção do Ciência dos Vícios. NÃO usar para @absurdo.explicado (skill absurdo-explicado).
 ---
 
@@ -32,7 +33,7 @@ como fila) foi **cancelado e apagado em 21/12** — não restaure nada dele, nem
 | Projeto (código + assets, 430 MB) | GitHub privado **`rumoaomgalvao-ctrl/video-studio`** (branch `main`, push direto). Local: `/home/user/video-studio`. Container novo: `add_repo` → clonar → `npm ci`. |
 | Biblioteca de efeitos | `src/efeitos` — `core/` (tokens, motion OKLab, alignment, fonts), `s0` legenda/áudio/loop, `s1` câmera/transições, `s2` atores/matéria (BrainRig, HandRig, Stages: PauseSplitStage/DualTrackRail, Metaphors, Signals, BodyStage, Matter), `s3` UI. README em `src/efeitos/README.md`. |
 | Vídeo-modelo (template de vídeo) | `src/modelo/` — `VideoModelo.tsx`, `roteiro.ts` (EDITORIAL/TTS/PACK_SHA256), `editorial.txt`, `tts.txt`, `timing.json` (palavras da voz real), `index.ts` (composição `PareModelo20261220`). |
-| Scripts do vídeo | `scripts/modelo/`: `render.mjs` (stills/video; `CRF=15` env), `pipeline-v6.sh` (master→QA→entregáveis), `audit.py`, `qa-denso.py`, `det.mjs`, `sync-legenda.py`, `medir-heroi.py`, `medir-legenda.py`, `entrega-v6.py`, `narrar-gemini.py`, `alinhar.py`, `timing-voz.py`, `antes-depois.py`. |
+| Scripts do vídeo | `scripts/modelo/`: `render.mjs` (stills/video; `CRF=15` env), `pipeline.sh <versão> [declarados]` (master→QA→**portão**→entregáveis), `gate.py` (reprova = sai com erro), `audit.py`, `qa-denso.py`, `det.mjs`, `sync-legenda.py`, `medir-heroi.py`, `medir-legenda.py`, `entrega.py`, `narrar-gemini.py`, `alinhar.py`, `timing-voz.py`, `antes-depois.py`. |
 | Scripts da biblioteca | `scripts/efeitos/`: `qa.mjs S0..S3 [filtro]`, `preview.mjs <id> <frames> [escala]`, `static-check.mjs`. |
 | Entregas pesadas (> 7 MB) | `entregas/AAAA-MM-DD/` no repo (o conector do Drive não aceita > ~7 MB). |
 | Drive — raiz | "Ciência dos Vícios" `1b1obxXZFHcCb1bOzeYExfZ-zejFgCjEb` |
@@ -52,9 +53,10 @@ como fila) foi **cancelado e apagado em 21/12** — não restaure nada dele, nem
    `medir-heroi.py` (classes cerebro/lata/mao+manga/amarelo/terracota/ladder/receptores/vidro/ilha; `+` une classes).
 5. **Biblioteca mudou?** caso de aceite novo + `qa.mjs` do componente; ao fim, regressão S0–S3 completa (em 2º plano,
    NUNCA dois `qa.mjs` ao mesmo tempo) e re-rodar com filtro os componentes alterados depois que ela começou.
-6. **Bateria final**: `bash scripts/modelo/pipeline-v6.sh` (render master CRF 15 + versão sem legenda → loudnorm −14 LUFS
+6. **Bateria final**: `bash scripts/modelo/pipeline.sh vN` (render master CRF 15 + versão sem legenda → loudnorm −14 LUFS
    com vídeo copiado → audit 1 fps → qa-denso 10 fps → det/loop → sync legenda×fala → px da legenda → stills/painéis →
-   capa → contact sheet → ffprobe/loudness/sha). Ler TODOS os JSON antes de declarar pronto.
+   capa → contact sheet → ffprobe/loudness/sha). O `gate.py` REPROVA sozinho o que sair da meta; mesmo aprovado, abrir
+   os quadros de TODAS as transições e olhar (fantasma, corte de borda e cor da legenda o número não pega).
 7. **Entregar** (seção 5) e **aprender** (seção 6).
 
 ## 3. Números da forma definitiva (checar todos, todo vídeo)
@@ -66,6 +68,8 @@ como fila) foi **cancelado e apagado em 21/12** — não restaure nada dele, nem
 | Segundo morto | gap ≤ 30f | `qa-denso.py → maiorTrechoSemMudancaQuadros`; câmera parada no fim de beat é o culpado típico (adicione perna/drift) |
 | Legenda | 76 px, piso 64, 2 linhas em vez de encolher | `shrinkFloorPx={72}`; 2 linhas ≤75 px (faixa y 0,72–0,82); `maxWidth` 756 (botões); `medir-legenda.py` |
 | Sincronia | ±3f | `sync-legenda.py` + onset de energia (whisper prende a 1ª palavra em 0) |
+| Legenda, cor | palavra ativa amarela #FFC300, inativas 0,45 | `highlightActive` (sem ele a ativa sai branca) |
+| Sem fantasma | nunca 2 cenas sobrepostas nem quadro vazio | `cleanSwap` em ZoomThrough e ScaleDive; `dip` no BeatDissolve |
 | Dissolve | 15f padrão, teto 27, sem fantasma | `BeatDissolve dip scaleFrom 1.03` (véu 55%, uma cena por vez) |
 | ZoomThrough | 30–36f, contido | `maxScale` 1,1–1,3; âncora no herói; o que não é herói vai para trás no parallax |
 | Travelling | pack pede 26f | biblioteca trava 30–60f → usar 30 e declarar |

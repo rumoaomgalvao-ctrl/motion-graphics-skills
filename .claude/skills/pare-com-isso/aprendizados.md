@@ -5,6 +5,19 @@ Ao fim de cada execução: acrescente uma entrada e promova ao SKILL.md o que se
 
 ---
 
+## 2026-12-21 (v7) — revisão de erros e do código do vídeo
+- **A v6 foi entregue com a palavra ativa BRANCA** (a forma definitiva pede #FFC300): `highlight` só pintava `emphasis`.
+  Causa: conferi o prop, não o pixel. Regra: toda exigência de cor/posição se confere no QUADRO renderizado.
+- **Fantasmas em ZoomThrough (6,5 s) e ScaleDive (12,2 e 13 s)**: só o BeatDissolve tinha sido corrigido. Regra: defeito de
+  transição se procura em TODAS as transições da biblioteca. Correção: `cleanSwap` (45% → corte → 45%).
+- 1ª versão do `cleanSwap` ia a 0% e criava quadro vazio: o piso é 45%.
+- Cérebro cortado na borda esquerda no zoom: âncora do zoom perto da borda que precisa ficar (x 0,15) e parallax `depth` 0,1.
+- Onda de som sem som vira linha pontilhada morta: some com `OndaDoEstalo` (26f + 14f).
+- **O pipeline dizia OK sem comparar nada** e tinha pasta temporária fixa da sessão (quebraria no agendamento): agora `gate.py`
+  sai com erro, versão é parâmetro obrigatório, temporários em `mktemp`, QA denso lê em fluxo.
+- Antes de apagar vídeo antigo, conferir a planilha: V60–V85 ainda estavam programados na publicadora.
+- Métricas v7: metade inferior 0,23 s; gap 15f; sync 106/106; 14,51 MB; −14,0 LUFS; biblioteca: 12 casos dos 3 componentes alterados.
+
 ## 2026-12-21 (noite) — limpeza do formato antigo + agendamento novo
 - Pedido do Galvão: "apaga tudo que a gente tem de formato antigo". Apagados do repo: `src/pci`, `src/pcn`, `scripts/pci-*`,
   `scripts/pcn-*` (menos `pcn-voz-local.py`, que o Absurdo usa com `--serie abs`), `assets/pci`, `assets/audio/pc[in]-*`
