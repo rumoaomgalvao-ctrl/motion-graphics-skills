@@ -12,8 +12,10 @@ exigente) e a instrução/pack da vez. O formato antigo (pcn/pci, V1–V75, lote
 como fila) foi **cancelado e apagado em 21/12** — não restaure nada dele, nem de backups `.tar.gz` antigos.
 
 ## 0. Travas que nunca se quebram
-- **Nada posta** no Instagram nem em fila. O Pare está PARADO até o Galvão aprovar um vídeo do novo formato no celular.
-- **Roteiro travado**: confira o SHA256 do editorial e do TTS contra o pack ANTES de renderizar; divergiu → pare e avise.
+- **Nada posta** no Instagram nem em fila: quem posta é o Galvão. O modelo v7 foi APROVADO em 21/12 e é a régua de todo vídeo.
+- Vídeo novo só com **roteiro aprovado pelo Galvão**, palavra por palavra. Sem roteiro aprovado: escreva até 3 em
+  `roteiros/roteiros-para-aprovar-AAAA-MM-DD.md` (95–112 palavras, 1º "mas" até 6 s, fontes conferidas) e peça o ok.
+- **Roteiro travado** (= com ok do Galvão, em `trava.json`; o que chega em pack ainda é rascunho, ver 1a): confira o SHA256 do editorial e do TTS contra o pack ANTES de renderizar; divergiu → pare e avise.
   Mudar palavra/ordem/número/tag/voz = nova trava, novo hash, nova aprovação. Tempo da legenda pode ser ajustado
   (registrar em `timing.json → ajustes`), o texto não.
 - **Narração paga**: não gerar nem gastar crédito sem autorização explícita do Galvão (quem gera, voz, custo).
@@ -42,6 +44,43 @@ como fila) foi **cancelado e apagado em 21/12** — não restaure nada dele, nem
 | Drive — SFX | "Pare com isso · Biblioteca de SFX" `1y5PTW5qpL31t7CvU9-cSHcCa7Wm7GbZd` (+ subpasta "Sonniss GDC" `10uAy9NjtlGcok20zGaRzoSYFE69ZfkVl`) |
 | Drive — backup | "Estúdio de vídeos · código e skills" `13G-8eNoHTznpxvDo_g6uAG8iRMorqPEh` — só `skill-pare-com-isso-AAAA-MM-DD.zip`. Os `skills-*.tar.gz`/`video-studio-src-*.tar.gz` ali são do formato antigo e do Absurdo: NÃO use para o Pare e NÃO suba novos (o agendamento do Absurdo lê o mais recente). |
 | Python com faster-whisper | `/home/user/cbx-env/bin/python` (recriar em container novo: `uv venv --python 3.11 /home/user/cbx-env && /home/user/cbx-env/bin/pip install faster-whisper` ou via `uv pip`) |
+
+## 1a. Auditoria do pack (OBRIGATÓRIA, antes de qualquer voz ou cena)
+Galvão, 21/12: "Toda vez que chegarem os packs novos, você vai fazer uma auditoria neles, principalmente quanto ao roteiro [...]
+ele vai te mandar os temas e tudo mais, e você reestrutura da melhor forma possível. Se tiver bom, nem precisa mexer, mas se
+tiver coisa para mexer, mexa." Ele gostou mais dos roteiros `onda` e `vibra` que dos packs: **use os dois como referência**
+(`src/videos/*/editorial.txt`). O pack manda no TEMA, nos fatos e na data; o texto é rascunho até o ok do Galvão, mesmo com hash.
+
+Dê nota a cada roteiro, item a item (passa / mexer):
+1. **Primeira frase** já é a cena acontecendo com quem assiste ("O celular vibra no bolso e a sua mão já foi"). Sem saudação,
+   título, contexto ou "você sabia". Tem de funcionar sem som, só com a legenda.
+2. **1º "mas" até 6 s** (≈12 a 15 palavras) virando a expectativa. 2º "mas" perto da metade, abrindo a saída.
+3. **Uma ideia só**, repetível em uma frase por quem assistiu. Duas ideias = dois vídeos.
+4. **Frases de 3 a 10 palavras**, um verbo desenhável em cada; 3 batidas curtas em sequência no corpo ("O olho desce. O dedo puxa.").
+5. **"Repare:"** ou equivalente no meio, provando o mecanismo no próprio espectador.
+6. **Ação de hoje** concreta, no máximo 3 passos, possível em um minuto.
+7. **Final fecha o começo**: a cena volta e a última palavra é a virada ("Quem decide se atende é você"). Emenda em loop.
+8. **Motivo para enviar**: dá para pensar em uma pessoa específica. Sem pedir curtida nem "segue" na fala.
+9. **Tamanho**: 95 a 112 palavras (35 a 45 s nesta voz). Passou, corta palavra; nunca acelera.
+10. **Verdade e cuidado**: cada afirmação com fonte CONFERIDA na web ("pode", "costuma"); sem cura, prazo, estigma ou palavrão.
+11. **Fala**: leia em voz alta. Sigla, número, duplo sentido e palavra difícil saem ou se resolvem no texto.
+12. **Dá para desenhar** com a biblioteca, com um ator que atravessa o vídeo.
+
+Decisão: tudo passa → não mexa, diga "aprovado sem mudança" e por quê. Item "mexer" → reescreva o necessário (o roteiro inteiro, se
+a estrutura for o problema), sem trocar o tema nem inventar fato. Fato do pack que a fonte não sustenta: corrija e avise.
+Instagram e TikTok usam o MESMO vídeo e roteiro; muda só a legenda do post: escreva as duas (Instagram: frase + ajuda + 5 hashtags;
+TikTok: 1 frase curta com a palavra que se busca + 3 a 5 hashtags).
+Saída: `roteiros/auditoria-pack-AAAA-MM-DD.md` (repo e Drive): original × novo, o que mudou e por quê, fontes, legendas, hash.
+**Texto mexido precisa do ok do Galvão antes da voz** (a voz é gerada uma vez só). Depois do ok: `trava.json` e seção 1b.
+
+## 1b. Vídeo NOVO, caminho rápido (usado em `onda` e `vibra`, 21/12)
+`src/videos/<slug>/`: `editorial.txt` + `trava.json` (hash + frase de aprovação) → `python3 scripts/video/voz.py <slug>` (1 geração,
+só com ok do Galvão) → `<py whisper> scripts/video/alinhar.py <slug>` → `python3 -I scripts/video/timing.py <slug>` → `roteiro.ts` +
+`Video.tsx` (só as CENAS; legenda, voz, música, loop, dissolve e travas vêm de `src/videos/kit.tsx`; âncora `f(i, "palavra")`) →
+registrar em `src/videos/Root.tsx` → `VIDEO=<slug> bash scripts/video/folha.sh 28 saida.jpg` e OLHAR a folha inteira →
+`bash scripts/video/pipeline.sh <slug> v1` (sai com erro se reprovar) → olhar `quadros-*.jpg`.
+Um ator atravessa o vídeo (tanque da vontade, celular). A imagem tem de dizer o que a frase diz: leia quadro × frase.
+Mais de 112 palavras passa de 45 s nesta voz (≈2,6 palavras/s).
 
 ## 2. Pipeline de um vídeo (o que funcionou na recomposição v6, 21/12)
 1. **Varredura + leitura**: Drive (paginando até o fim), forma definitiva, pack, instrução, última auditoria. Conferir hashes.
@@ -124,9 +163,8 @@ Roda sozinha, sem ninguém olhando. Objetivo: trabalhar no que o Galvão deixou 
    - **Instrução/auditoria nova** (INSTRUCAO-*, auditoria-*, reauditoria-*, correções) → execute-a pelo pipeline (seção 2),
      QA completo (seção 3), entregue versionado (seção 5, próximo `-vN`).
    - **Aprovação** ("aprovado", APROVADO-*) → registre em `estado.situacao`; se houver pack de vídeo novo, produza-o;
-     senão, só registre e avise que está pronto para o próximo pack.
-   - **Pack novo de vídeo** (pack-*) → só produza se o modelo já estiver aprovado (`estado.situacao`); senão avise que
-     está esperando aprovação e não renderize.
+     senão, escreva até 3 roteiros para ele aprovar (se já não houver roteiros esperando).
+   - **Pack novo** → auditoria do roteiro (seção 1a) SEMPRE; suba o resultado e peça o ok. Roteiro com ok do Galvão → produza (1b).
    - **Nada novo** → não renderize. Faça a manutenção barata: `npx tsc --noEmit` + `npm run efeitos:check`; se quebrar,
      corrija só o que quebrou, com teste. Sem mudança → não commita nada.
 4. **Travas** (seção 0) valem igual: nada posta, nada de narração paga/crédito, roteiro com hash, nada sobrescrito no Drive.

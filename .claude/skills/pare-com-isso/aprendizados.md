@@ -5,6 +5,20 @@ Ao fim de cada execução: acrescente uma entrada e promova ao SKILL.md o que se
 
 ---
 
+## 2026-12-21 (noite) — primeiros vídeos novos: `onda` e `vibra`
+- **Gosto do Galvão**: preferiu estes roteiros aos dos packs. O que têm: começam com a cena no corpo de quem vê, "mas" em ~4 s, três
+  batidas curtas, "Repare:", um passo simples e final que devolve a escolha ("... é você"). Virou a seção 1a.
+- Conferir fonte ANTES da voz: Bowen e Marlatt (2009) mostra menos cigarro, não menos vontade; a queda da vontade veio de outro estudo.
+- **O portão reprovou os dois na 1ª volta e estava certo em 3 itens**: tanque e receptores entravam na coluna de botões pelo push-in
+  (largura parada ≤ 0,68 W para objeto quase centrado), mão parada 37 quadros, tela apagada parecia quadro vazio (virou lua).
+- **E errado em 1**: o whisper adianta a palavra depois da pausa e às vezes emenda frases. Agora: sequência comum, energia da voz pura
+  e segunda escuta do trecho, tudo escrito no `sync.json`.
+- Legenda larga encostava na borda (fitText mede ~3% a menos): folga de 3,5% na biblioteca.
+- Fecho do loop com cenas de tamanhos diferentes dava fantasma: `LoopMirror dip`.
+- Imagem contra o texto: em "quem não vai com ela é você" o cérebro descia com a onda. Ler quadro × frase pega; número não pega.
+- Voz de 114 palavras deu 44,9 s, no limite. Teto prático: 112.
+- Tempo: dois vídeos em paralelo ≈ 4 min por render + testes. Olhar a folha de quadros (10 s) ANTES do render evita refazer.
+
 ## 2026-12-21 (v7) — revisão de erros e do código do vídeo
 - **A v6 foi entregue com a palavra ativa BRANCA** (a forma definitiva pede #FFC300): `highlight` só pintava `emphasis`.
   Causa: conferi o prop, não o pixel. Regra: toda exigência de cor/posição se confere no QUADRO renderizado.
