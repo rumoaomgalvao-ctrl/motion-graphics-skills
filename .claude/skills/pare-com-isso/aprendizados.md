@@ -1,0 +1,50 @@
+# Aprendizados — /pare-com-isso (mais novo no topo)
+
+Formato de cada entrada: data · tarefa · métricas finais · o que quebrou → causa → correção → regra.
+Ao fim de cada execução: acrescente uma entrada e promova ao SKILL.md o que se repetir (seção 6 do SKILL.md).
+
+---
+
+## 2026-12-21 · recomposição v6 do vídeo-modelo (17 correções da forma definitiva)
+**Métricas finais:** herói mín. 45,3% (lata do palco, piso dela 42%) / heróis de beat 56,7–81,3% · metade inferior vazia
+máx. 0,3 s · gap máx. 15f · sync 106/106 ±3f · legenda 73–76 px (30/41 em 76) · master 15,17 MB CRF 15 · −14,0 LUFS ·
+biblioteca 138/138 · loop idêntico no render.
+
+O que quebrou e a regra que ficou:
+1. **Upload do master (15 MB) falhou** → conector do Drive limita ~7 MB e googleapis não tem credencial de Drive →
+   master no GitHub `entregas/AAAA-MM-DD/`, prévia ≤7 MB no Drive, declarar. *Testar o upload ANTES de gerar o resto.*
+2. **Latinha 62% + cérebro 55% não cabem lado a lado** (117% da largura; lata em pé = 1400 px) → lata inclinada 40°
+   (bbox 62%) por rotação de plano na composição. *Fazer a conta de geometria antes do primeiro render.*
+3. **Arcos de som e halo cresceram com a lata** e saíram da zona/quadro → raio limitado no componente.
+   *Efeito interno de componente grande sempre com teto em px.*
+4. **Arco amarelo sobre o rosto do cérebro no frame 0** → ordem do parallax: herói na camada da frente.
+5. **ZoomThrough ×8 "estourado"** → `maxScale` (1,12); com âncora no cérebro ele não sai do quadro.
+6. **Dissolves com fantasma** → `BeatDissolve dip`; véu a 100% deixava a tela vazia → véu 55%.
+7. **Audit 1 fps acusou "metade inferior vazia"** em pontos médios de dip → `qa-denso.py` a 10 fps decide (regra é > 1 s).
+8. **Degraus percorridos sumiam (opacidade 0,45)** e B11 parecia vazio 2,8 s → `RecoveryLadder dimTo` (0,7 na trilha dupla).
+9. **Câmera de B11 empurrava o degrau de baixo para a faixa da legenda** → zoom com o degrau de baixo FIXO
+   (cy ≥ 0,72 − 0,215/s).
+10. **Segundo morto de 31f** no fim de B11 (câmera parou) → 3ª perna de travelling até a entrada do B12.
+11. **Legenda encolhia até 65 px** em 1 linha → `shrinkFloorPx 72`: quebra em 2 linhas (≤75 px) em vez de encolher.
+12. **"Hold mudo" de 0,9 s no fim e frame 0 sem legenda** → `CaptionMetronome continuous` + `loopTailFrom` (última = frame 0).
+13. **Sync: "O" e "Com" 4f adiantados** (whisper + energia concordaram) → ajuste no `timing.json` com registro em
+    `ajustes`. Whisper sempre põe a 1ª palavra em 0 → conferir pela energia.
+14. **Medição por cor confunde objetos sobrepostos** (cérebro "76%" no frame 0) → medir pela geometria nesses beats.
+15. **OOM ao carregar todos os quadros** → leitura em fluxo (`entrega-v6.py`).
+16. **Validação que eu mesmo criei barrou o valor certo** (maxScale ≥1,2) → ajustar o piso com motivo, não contornar.
+17. **TravellingStage pede 30f mínimo**; beat de 39f (B03) só mostra a lata ~13f antes da viagem → declarar.
+18. **Elementos encostando na coluna de botões** (ilha 1,16×, receptores 1,12×, ECG 76%, trilhas 78% centradas) →
+    centrado, largura ≤70% e borda direita ≤0,85 na faixa y 0,47–0,78. *Medir botões com o QA denso a cada render.*
+19. Regressão em 2º plano rodou com código antigo para componentes alterados depois → re-rodar com filtro no fim.
+20. Mensagem do usuário cortada ("o nome deve ser…") → perguntar o nome antes de criar/renomear (não adivinhar).
+
+## 2026-12-21 · Sonniss / bancos de som
+- sonniss.com e o .torrent: 403 Cloudflare (não contornar). Espelho `ftpmirror.your.org/pub/misc/sonnissAAAA/individual/`
+  funciona e tem arquivo solto (sem baixar zips de GB). Achado: Qbsound "Tin Cola Open 02" = latinha real.
+- Radio Browser: só rádios ao vivo; não é fonte de SFX.
+
+## 2026-12-21 · revisão de coerência (v5) e redesenho das folhas 17–22 (v4)
+- Coerência: cada beat conferido palavra a palavra contra a imagem (ex.: chave não encaixa em "zero goles"; lata recua
+  só em "não a bebida"; o mesmo estalo em "o som volta"). Fazer essa leitura em TODO vídeo, não só QA técnico.
+- Redesenho: amostrar as cores das folhas (pixel) antes de desenhar; paleta de personagem `CHAR` em tokens.ts.
+- Antes/depois: worktree do commit anterior (`git worktree add … <commit>` + `cp -al node_modules`) para renderizar o "antes".
