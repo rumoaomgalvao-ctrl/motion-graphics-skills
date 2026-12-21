@@ -128,4 +128,4 @@ Leia antes de editar. Acrescente uma entrada datada ao final de cada execução.
 - **Confira os últimos 20 quadros antes de fixar `b`.** A fonte trocava de plano em 34,60 s e ela piscava antes; o congelado do fecho sairia de olho fechado.
 - **Tropeço de fala** ("pela ótica da... do devedor"): pausa com respiro máximo de 0,18 s tirou o "da" sem buraco.
 - O render agora monta quadros em paralelo (35 s de vídeo em cerca de 2 min com 4 núcleos).
-- **Entrega:** vídeo vai para o GitHub privado, não para o Drive. Os repositórios da sessão eram públicos: conferir `visibility` antes de subir.
+- **Entrega:** segue tudo no Drive. O Rafael chegou a pedir GitHub e voltou atrás no mesmo dia.

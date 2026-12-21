@@ -68,7 +68,7 @@ A fonte vem na pasta `fonts/` da skill (Montserrat, licença OFL). Pesquisa por 
 - Corte que faz o rosto pular foi reprovado. Combine o enquadramento dos rostos ou suavize a passagem.
 - O primeiro quadro já traz headline, personagem e legenda.
 - Sobra 0,1 s de áudio no fim antes de codificar, porque o AAC come cerca de 57 ms da cauda.
-- **Vídeo não sobe mais no Drive** (Rafael, 2026-12-21): vai para o GitHub, só em repositório **privado**. Repositório público equivale a publicar sem aprovação. Se não houver repositório privado definido pelo Rafael, entregue no chat e pergunte. Isto prevalece sobre qualquer passo abaixo que mande subir MP4 no Drive; relatórios e textos seguem no Drive.
+- **Entrega é no Drive**, na pasta do dia (Rafael confirmou em 2026-12-21). Nunca suba vídeo em repositório público.
 - Conector do Drive: até 7,5 MB por arquivo, um por chamada.
 
 ## 3. Pipeline (comando por etapa, idempotente)
