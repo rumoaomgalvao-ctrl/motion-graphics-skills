@@ -5,6 +5,17 @@ Ao fim de cada execução: acrescente uma entrada e promova ao SKILL.md o que se
 
 ---
 
+## 2026-12-21 (noite) — limpeza do formato antigo + agendamento novo
+- Pedido do Galvão: "apaga tudo que a gente tem de formato antigo". Apagados do repo: `src/pci`, `src/pcn`, `scripts/pci-*`,
+  `scripts/pcn-*` (menos `pcn-voz-local.py`, que o Absurdo usa com `--serie abs`), `assets/pci`, `assets/audio/pc[in]-*`
+  e as pastas `pare-com-isso-lote*` do `Root.tsx`. `tsc` verde depois.
+- O agendamento antigo restaurava `skills-*.tar.gz` do Drive e mandava fazer lotes de 5 com voz local → **trocado**: agora
+  clona o GitHub e segue a seção 7 do SKILL.md. Regra: o agendamento só chama a skill; o "como" mora na skill (que se
+  atualiza sozinha), não no texto do agendamento.
+- O Absurdo dependia da seção "VOZ LOCAL" desta skill → movida para `absurdo-explicado/voz-local.md`. Nunca apagar algo
+  de que outra série depende sem mover antes. Os `.tar.gz` antigos do backup ficam (o agendamento do Absurdo lê o mais novo).
+- Conector do Drive só apaga o que ele mesmo criou (`canTrash`); pastas Lote 6–17, planilha e os .md do Galvão ficam.
+
 ## 2026-12-21 · recomposição v6 do vídeo-modelo (17 correções da forma definitiva)
 **Métricas finais:** herói mín. 45,3% (lata do palco, piso dela 42%) / heróis de beat 56,7–81,3% · metade inferior vazia
 máx. 0,3 s · gap máx. 15f · sync 106/106 ±3f · legenda 73–76 px (30/41 em 76) · master 15,17 MB CRF 15 · −14,0 LUFS ·

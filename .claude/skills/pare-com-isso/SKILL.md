@@ -7,8 +7,8 @@ description: Produz vídeos da série @pare.com.isso (Ciência dos Vícios) na F
 
 **Leia nesta ordem, sempre:** (1) este arquivo; (2) `aprendizados.md` (nesta pasta — erros já cometidos e como não repetir);
 (3) no Drive, `forma-definitiva-novo-formato-2026-12-21.md` (é o documento que MANDA; em conflito de número vale o mais
-exigente) e a instrução/pack da vez. O pipeline antigo (pcn/pci, V1–V75) foi **cancelado em 21/12** — só consulte
-`legado-formato-cancelado.md` para varredura do Drive, planilha e armadilhas técnicas.
+exigente) e a instrução/pack da vez. O formato antigo (pcn/pci, V1–V75, lotes de 5, planilha
+como fila) foi **cancelado e apagado em 21/12** — não restaure nada dele, nem de backups `.tar.gz` antigos.
 
 ## 0. Travas que nunca se quebram
 - **Nada posta** no Instagram nem em fila. O Pare está PARADO até o Galvão aprovar um vídeo do novo formato no celular.
@@ -39,7 +39,7 @@ exigente) e a instrução/pack da vez. O pipeline antigo (pcn/pci, V1–V75) foi
 | Drive — modelo/entregas | "Biblioteca de componentes - modelo" `1cyi1RqYkQKLiCbyOwdOuhG2oPVNCXZRL` (forma definitiva, instruções, pack do modelo, auditorias, entregas v4–v6) |
 | Drive — folhas de arte | "Pare com isso · Folhas de elementos" (folhas 01–22; 17a/17b cérebro, 18 lata, 19 mão, 20 copo, 21 receptores, 22 ilha) |
 | Drive — SFX | "Pare com isso · Biblioteca de SFX" `1y5PTW5qpL31t7CvU9-cSHcCa7Wm7GbZd` (+ subpasta "Sonniss GDC" `10uAy9NjtlGcok20zGaRzoSYFE69ZfkVl`) |
-| Drive — backup | "Estúdio de vídeos · código e skills" |
+| Drive — backup | "Estúdio de vídeos · código e skills" `13G-8eNoHTznpxvDo_g6uAG8iRMorqPEh` — só `skill-pare-com-isso-AAAA-MM-DD.zip`. Os `skills-*.tar.gz`/`video-studio-src-*.tar.gz` ali são do formato antigo e do Absurdo: NÃO use para o Pare e NÃO suba novos (o agendamento do Absurdo lê o mais recente). |
 | Python com faster-whisper | `/home/user/cbx-env/bin/python` (recriar em container novo: `uv venv --python 3.11 /home/user/cbx-env && /home/user/cbx-env/bin/pip install faster-whisper` ou via `uv pip`) |
 
 ## 2. Pipeline de um vídeo (o que funcionou na recomposição v6, 21/12)
@@ -105,3 +105,28 @@ Resposta ao usuário: nomes EXATOS dos arquivos devolvidos + o que não foi poss
 4. **Sincronizar as 3 cópias da skill** e salvar: `video-studio/.claude/skills/pare-com-isso` (commit+push `main`),
    `/root/.claude/skills/pare-com-isso`, `motion-graphics-skills/.claude/skills/pare-com-isso` (branch de trabalho), e
    zip da pasta no Drive "Estúdio de vídeos · código e skills" (`skill-pare-com-isso-AAAA-MM-DD.zip`).
+
+## 7. Execução agendada diária ("Ciência dos Vícios diário", 13h07 BRT, sessão nova a cada dia)
+Roda sozinha, sem ninguém olhando. Objetivo: trabalhar no que o Galvão deixou no Drive e melhorar esta skill. Passos:
+1. **Restaurar**: se `/home/user/video-studio` não existir → `add_repo` `rumoaomgalvao-ctrl/video-studio` → `git clone` em
+   `/home/user/video-studio` → `npm ci`. Já existe → `git pull`. Copie `.claude/skills/pare-com-isso` para
+   `/root/.claude/skills/`. Leia este SKILL.md, `aprendizados.md` e `estado-agendamento.json`.
+   Clone falhou? Baixe o `skill-pare-com-isso-*.zip` mais novo do backup, faça só a varredura (passo 2) e avise no fim
+   que o repositório não estava acessível.
+2. **Varredura**: liste a pasta "Biblioteca de componentes - modelo" inteira (paginando) e a raiz "Ciência dos Vícios".
+   **Arquivo novo do Galvão** = id fora de `estado.tratados` e não criado por este conector (no `search_files`,
+   `canEdit`/`canTrash` = false; nossas entregas têm true). Leia cada um INTEIRO.
+3. **Decidir** (um caminho só):
+   - **Instrução/auditoria nova** (INSTRUCAO-*, auditoria-*, reauditoria-*, correções) → execute-a pelo pipeline (seção 2),
+     QA completo (seção 3), entregue versionado (seção 5, próximo `-vN`).
+   - **Aprovação** ("aprovado", APROVADO-*) → registre em `estado.situacao`; se houver pack de vídeo novo, produza-o;
+     senão, só registre e avise que está pronto para o próximo pack.
+   - **Pack novo de vídeo** (pack-*) → só produza se o modelo já estiver aprovado (`estado.situacao`); senão avise que
+     está esperando aprovação e não renderize.
+   - **Nada novo** → não renderize. Faça a manutenção barata: `npx tsc --noEmit` + `npm run efeitos:check`; se quebrar,
+     corrija só o que quebrou, com teste. Sem mudança → não commita nada.
+4. **Travas** (seção 0) valem igual: nada posta, nada de narração paga/crédito, roteiro com hash, nada sobrescrito no Drive.
+   Dúvida que só o Galvão resolve → não adivinhe: registre a pergunta no relatório/notificação e pare naquele ponto.
+5. **Aprender** (seção 6) se houve trabalho; acrescente os ids tratados em `estado-agendamento.json`; commit + push `main`.
+   Suba o zip da skill no backup só se a skill mudou. (A cópia em `motion-graphics-skills` só se o repo estiver na sessão.)
+6. **Avisar**: `PushNotification` com 1–3 linhas: o que achou, o que fez, nomes exatos do que subiu, o que espera dele.

@@ -1,0 +1,8 @@
+# Voz local (Chatterbox + Kokoro) — usada pelo Absurdo Explicado
+
+Trecho que morava na skill pare-com-isso (seção "VOZ LOCAL") e foi trazido para cá em 21/12/2026, quando o formato antigo do Pare foi apagado. O gerador continua em `scripts/pcn-voz-local.py` (use sempre `--serie abs`).
+
+**VOZ LOCAL (decisão do usuário em 15/12, depois que acabaram os créditos do ElevenLabs):** "não precisa clonar a voz, pode ser uma nova, inclusive mudar a cada vídeo, mas sempre com emoção". Desde o V52 a narração é gerada AQUI, sem ElevenLabs: Chatterbox Multilingual (Resemble AI, licença MIT, `exaggeration` = intensidade da emoção, dirigida pelas meta tags do pack) com voz de partida sintética do Kokoro-82M (Apache-2.0: `alex` = pm_alex, `dora` = pf_dora, `santa` = pm_santa — alterne a cada vídeo, campo `"voz"` no def). Nunca clonar voz de pessoa real nem aceitar licença não comercial (XTTS/CPML) em nome do usuário. Tempos por palavra e QA = faster-whisper `small` local.
+Preparar (uma vez por sessão): `apt-get install -y espeak-ng`; `uv venv --python 3.11 /home/user/tts-env && source /home/user/tts-env/bin/activate && uv pip install kokoro soundfile "torch<2.9" "torchaudio<2.9" --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple`; `uv venv --python 3.11 /home/user/cbx-env && source /home/user/cbx-env/bin/activate && uv pip install chatterbox-tts faster-whisper soundfile "setuptools<81" --extra-index-url https://download.pytorch.org/whl/cpu`.
+
+Gerar (Absurdo): `source /home/user/cbx-env/bin/activate && python scripts/pcn-voz-local.py vNN --serie abs --voz alex` → `node scripts/abs-voice-post.mjs vNN --tempo=1.0` → beats → `abs-mix.py`. QA = Whisper (`qa.txt`, ratio ≥ 0,9).
