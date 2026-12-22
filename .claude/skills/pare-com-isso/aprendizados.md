@@ -111,3 +111,4 @@ O que quebrou e a regra que ficou:
 - **Voz:** fala curta demais perde sílaba ("tá quase!" virou "quase"); usar 4 palavras ou mais. Palavra que o teste ouve errado ("Cobre") troca-se por sinônimo.
 - **Antes de renderizar, nesta ordem:** `provisorio.py` + `cenas.sh` (ver cenas sem voz) → `margem.py` (botões) → `presync.py --aplica` (legenda) → `ensaio.sh` → `pipeline.sh`. Isso evita quase toda repetição de render.
 - Legenda quebra em ":" para não entregar a fala junto com o narrador ("MESA: DUAS.").
+- Legenda de postagem segue a fila: texto + CAPS AD/SUS + CVV 188 + 5 hashtags. Gerar com `scripts/video/linhas_fila.py`. Ler a fila ANTES de propor horário e conferir se a história nova repete um tema já marcado.
