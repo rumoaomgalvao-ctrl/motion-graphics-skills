@@ -120,13 +120,13 @@ Toda execução começa varrendo o Drive; nunca decida "nada a produzir" sem iss
 ## REGRAS PERMANENTES DE 22/12/2026 (pedido do Galvão): valem para todo pack e todo lote
 1. **Revisor do pack, SEMPRE, antes de voz e montagem.** Chamar um agente (`general-purpose`, só leitura) para cada leva de packs. Ele refaz as contas, confere os fatos em fonte aberta, procura risco de segurança para quem assiste, checa a lógica de cada frase e OLHA os clipes quadro a quadro contra o que o pack afirma. Devolve veredito, trechos limpos de cada clipe e trocas classificadas em OBRIGATÓRIA ou OPCIONAL. Roteiro travado: troca de palavra só com o ok do Galvão.
 2. **Especialista em Remotion, SEMPRE, antes do código.** Chamar um agente (`technical-director`, só leitura) com os clipes e o pack: conversão de quadros e resolução, componente de vídeo, ritmo de enquadramentos, posição dos números, loop, medidas de QA e riscos. Depois do primeiro corte, mandar os quadros para ele criticar.
-3. **Trabalho INTEIRO no Kaggle (ordem do Galvão, 22/12/2026):** vozes, ampliação de clipes com IA, render, som e testes rodam lá. Na sessão ficam só o código, os quadros de conferência e a entrega.
-   - `python3 scripts/kaggle/roda.py base` (assets fixos, só quando mudarem) → `envia <notebook> <tarefa.sh> [ENV=valor] [FONTES=outro-notebook]` → `espera <notebook>` → `baixa <notebook>`. Tarefas em `scripts/kaggle/*.sh`; o caminho lá é o mesmo daqui (`/home/user/video-studio`). Tudo privado, sem `.env` nem `.git`.
-   - **Limite de consultas:** perguntar o estado no máximo 1 vez por minuto. Mais que isso o Kaggle devolve 429 e trava tudo por minutos. Juntar tudo em UM trabalho: cada envio pode esperar na fila da placa.
-   - **O que a placa acelera:** vozes e ampliação. O render do Remotion usa CPU; lá o ganho é de RAM. Anotar aqui os tempos medidos.
-   - Antes de enviar: `tsc --noEmit`, conferência dos planos e meia dúzia de quadros parados aqui, para não gastar uma rodada com erro bobo.
-   - Heróis: `scripts/kaggle/amplia.sh` (clipes em 1080p) e `scripts/kaggle/herois.sh` (voz, som, render, portão). Planos em `src/herois/hDD.json`, conferidos por `scripts/kaggle/confere_planos.py`.
-   - Sem acesso ao Kaggle: gerar aqui e avisar.
+3. **Trabalho pesado no Kaggle (ordem do Galvão, 22/12/2026).**
+   - **Procedimento obrigatório:** `video-studio/scripts/kaggle/LEIA-ME.md`. Antes de criar ou mudar um trabalho no Kaggle, e sempre que algo travar, chamar o agente `especialista-kaggle`.
+   - `python3 scripts/kaggle/roda.py envia <notebook> <tarefa.sh> [GPU=1] [HORAS=2] [DADOS=…] [FONTES=…] [SLUGS="…"]` → `espera` → `baixa`. Tarefas: `vozes.sh` (GPU), `pare.sh`, `amplia.sh` (GPU), `herois.sh` (render, CPU).
+   - GPU só para voz e ampliação; o render usa CPU. Consultas espaçadas pelo próprio script; nunca insistir em dataset com 429.
+   - Render no Kaggle: conferir no LEIA-ME a última decisão do Galvão sobre a política de uso.
+   - Antes de enviar: `tsc --noEmit`, `trava.py`, `som.py`, cenas em quadro parado.
+   - Planos dos heróis em `src/herois/hDD.json`, conferidos por `scripts/kaggle/confere_planos.py`.
 4. **Não acreditar no pack sem conferir.** Em 22/12 o pack do pisca-pisca dizia "sem faísca, sem fumaça" no C5, e o clipe tinha faíscas em 1,0–1,5 s e fumaça depois.
 5. Voz continua a Alex local, mesmo quando o pack citar ElevenLabs. Declarar nas notas.
 
