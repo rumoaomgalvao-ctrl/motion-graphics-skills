@@ -5,6 +5,11 @@ Ao fim de cada execução: acrescente uma entrada e promova ao SKILL.md o que se
 
 ---
 
+## 2026-12-21 (22h) — auditoria do primeiro pack de Natal
+- O pack vem revisado por outro assistente e com hash, mas ainda precisava de reescrita: frases de 11 a 12 palavras, sem batidas, sem "Repare", a
+  mesma dica em dois vídeos e um fato sem fonte (contar doses pelo nível do copo). Procurar sempre esses quatro defeitos.
+- O pack estava na RAIZ do Drive, não na pasta do modelo. Varrer a raiz.
+
 ## 2026-12-21 (noite) — primeiros vídeos novos: `onda` e `vibra`
 - **Gosto do Galvão**: preferiu estes roteiros aos dos packs. O que têm: começam com a cena no corpo de quem vê, "mas" em ~4 s, três
   batidas curtas, "Repare:", um passo simples e final que devolve a escolha ("... é você"). Virou a seção 1a.

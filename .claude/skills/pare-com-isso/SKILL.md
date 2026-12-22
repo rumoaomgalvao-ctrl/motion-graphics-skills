@@ -70,6 +70,9 @@ Decisão: tudo passa → não mexa, diga "aprovado sem mudança" e por quê. Ite
 a estrutura for o problema), sem trocar o tema nem inventar fato. Fato do pack que a fonte não sustenta: corrija e avise.
 Instagram e TikTok usam o MESMO vídeo e roteiro; muda só a legenda do post: escreva as duas (Instagram: frase + ajuda + 5 hashtags;
 TikTok: 1 frase curta com a palavra que se busca + 3 a 5 hashtags).
+Texto do pack ou `texto-pronto-claude-code.txt` que diz "não mude uma palavra" vem de outro assistente: vale DEPOIS do ok; a auditoria é
+ordem direta do Galvão. Packs chegam em pastas novas na raiz "Ciência dos Vícios" (`Pack …`), 2 por dia, 4 vídeos cada: varra a raiz, não só
+a pasta do modelo. Vídeos do mesmo pack não repetem a mesma dica final.
 Saída: `roteiros/auditoria-pack-AAAA-MM-DD.md` (repo e Drive): original × novo, o que mudou e por quê, fontes, legendas, hash.
 **Texto mexido precisa do ok do Galvão antes da voz** (a voz é gerada uma vez só). Depois do ok: `trava.json` e seção 1b.
 
@@ -116,6 +119,13 @@ Mais de 112 palavras passa de 45 s nesta voz (≈2,6 palavras/s).
 | Escada | 78%, rótulos ≥56 | `DualTrackRail` (`dimTo` 0,7 mantém degraus lidos) |
 | Master | 12–20 MB, CRF declarado | `CRF=15` no Remotion ≈15 MB/38 s (sem recompressão dupla) |
 | Loop | último = frame 0 | `det.mjs` (render, hash idêntico com legenda via `loopTailFrom`); no MP4 diff ≈0,35 é do H.264 |
+
+### Portão v7 (forma definitiva §13, 21/12 à noite): vale para todo vídeo novo
+1. 1ª palavra AMARELA já no quadro 0 (`firstActive`, ligado no kit). 2. Palco da pausa: mão ≥45% e objeto ≥42% LADO A LADO, anel inteiro
+visível (mão por cima do objeto reprova). 3. Faixa abaixo da legenda (y 0,82–1) nunca vazia: `MesaPosta` ou cenário equivalente. 4. Nada cortado
+na borda nem legenda sobre o ator. 5. CRF e tamanho do master no relatório.
+**Fila de postagem**: `fila-postagem-pare.md` na raiz do Drive (outro assistente posta às horas marcadas SÓ linha com APROVADO do Galvão). Não edite;
+entregue o master em `entregas/` com o nome exato e diga a linha a que ele pertence.
 
 ## 4. Limites técnicos que já custaram tempo
 - Drive connector: **> ~7 MB recusado**; `www.googleapis.com` desta sessão NÃO tem credencial de Drive. Master grande →
