@@ -120,13 +120,13 @@ Toda execução começa varrendo o Drive; nunca decida "nada a produzir" sem iss
 ## REGRAS PERMANENTES DE 22/12/2026 (pedido do Galvão): valem para todo pack e todo lote
 1. **Revisor do pack, SEMPRE, antes de voz e montagem.** Chamar um agente (`general-purpose`, só leitura) para cada leva de packs. Ele refaz as contas, confere os fatos em fonte aberta, procura risco de segurança para quem assiste, checa a lógica de cada frase e OLHA os clipes quadro a quadro contra o que o pack afirma. Devolve veredito, trechos limpos de cada clipe e trocas classificadas em OBRIGATÓRIA ou OPCIONAL. Roteiro travado: troca de palavra só com o ok do Galvão.
 2. **Especialista em Remotion, SEMPRE, antes do código.** Chamar um agente (`technical-director`, só leitura) com os clipes e o pack: conversão de quadros e resolução, componente de vídeo, ritmo de enquadramentos, posição dos números, loop, medidas de QA e riscos. Depois do primeiro corte, mandar os quadros para ele criticar.
-3. **Trabalho pesado no Kaggle (ordem do Galvão, 22/12/2026).**
+3. **Vozes e ampliação no Kaggle, render na sessão (Galvão, 22/12/2026).**
    - **Procedimento obrigatório:** `video-studio/scripts/kaggle/LEIA-ME.md`. Antes de criar ou mudar um trabalho no Kaggle, e sempre que algo travar, chamar o agente `especialista-kaggle`.
-   - `python3 scripts/kaggle/roda.py envia <notebook> <tarefa.sh> [GPU=1] [HORAS=2] [DADOS=…] [FONTES=…] [SLUGS="…"]` → `espera` → `baixa`. Tarefas: `vozes.sh` (GPU), `pare.sh`, `amplia.sh` (GPU), `herois.sh` (render, CPU).
-   - GPU só para voz e ampliação; o render usa CPU. Consultas espaçadas pelo próprio script; nunca insistir em dataset com 429.
-   - Render no Kaggle: conferir no LEIA-ME a última decisão do Galvão sobre a política de uso.
+   - `python3 scripts/kaggle/roda.py envia <notebook> <tarefa.sh> [GPU=1] [HORAS=2] [DADOS=…] [FONTES=…] [SLUGS="…"]` → `espera` → `baixa`. Tarefas: `vozes.sh` e `amplia.sh`, as duas com GPU=1.
+   - Consultas espaçadas pelo próprio script; nunca insistir em dataset com 429.
+   - **Decisão do Galvão (22/12/2026):** vozes e ampliação de clipes no Kaggle; render, som e testes AQUI na sessão. Motivo: a política do Kaggle proíbe "server farming" e o render não usa a placa. Nunca renderizar lá.
    - Antes de enviar: `tsc --noEmit`, `trava.py`, `som.py`, cenas em quadro parado.
-   - Planos dos heróis em `src/herois/hDD.json`, conferidos por `scripts/kaggle/confere_planos.py`.
+   - Heróis: `bash scripts/herois/faz.sh <dia>` (som, planos, render, portão). Planos em `src/herois/hDD.json`, conferidos por `scripts/kaggle/confere_planos.py`.
 4. **Não acreditar no pack sem conferir.** Em 22/12 o pack do pisca-pisca dizia "sem faísca, sem fumaça" no C5, e o clipe tinha faíscas em 1,0–1,5 s e fumaça depois.
 5. Voz continua a Alex local, mesmo quando o pack citar ElevenLabs. Declarar nas notas.
 

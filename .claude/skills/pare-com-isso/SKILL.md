@@ -88,11 +88,10 @@ Um ator atravessa o vídeo (tanque da vontade, celular). A imagem tem de dizer o
 Mais de 112 palavras passa de 45 s nesta voz (≈2,6 palavras/s).
 
 ## 1c. Onde rodar o pesado: Kaggle do Galvão (pedido dele, 22/12/2026)
-**Trabalho INTEIRO no Kaggle (ordem do Galvão, 22/12/2026):** vozes, ampliação de clipes com IA, render, som e testes rodam lá. Na sessão ficam só o código, os quadros de conferência e a entrega.
 - **Procedimento obrigatório:** `video-studio/scripts/kaggle/LEIA-ME.md`. Antes de criar ou mudar um trabalho no Kaggle, e sempre que algo travar, chamar o agente `especialista-kaggle`.
-- `python3 scripts/kaggle/roda.py envia <notebook> <tarefa.sh> [GPU=1] [HORAS=2] [DADOS=…] [FONTES=…] [SLUGS="…"]` → `espera` → `baixa`. Tarefas: `vozes.sh` (GPU), `pare.sh`, `amplia.sh` (GPU), `herois.sh` (render, CPU).
-- GPU só para voz e ampliação; o render usa CPU. Consultas espaçadas pelo próprio script; nunca insistir em dataset com 429.
-- Render no Kaggle: conferir no LEIA-ME a última decisão do Galvão sobre a política de uso.
+- `python3 scripts/kaggle/roda.py envia <notebook> <tarefa.sh> [GPU=1] [HORAS=2] [DADOS=…] [FONTES=…] [SLUGS="…"]` → `espera` → `baixa`. Tarefas: `vozes.sh` e `amplia.sh`, as duas com GPU=1.
+- Consultas espaçadas pelo próprio script; nunca insistir em dataset com 429.
+- **Decisão do Galvão (22/12/2026):** vozes e ampliação de clipes no Kaggle; render, som e testes AQUI na sessão. Motivo: a política do Kaggle proíbe "server farming" e o render não usa a placa. Nunca renderizar lá.
 - Antes de enviar: `tsc --noEmit`, `trava.py`, `som.py`, cenas em quadro parado.
 O Galvão quer que a geração dos vídeos use o Kaggle dele, por causa da RAM e da placa de vídeo. É a PRIMEIRA opção para o que pesa; este container é a reserva.
 - **Manda para o Kaggle:** vozes do elenco (`scripts/video/elenco.py`, usa a placa sozinho quando existe) e qualquer modelo de IA local. É onde a placa mais ajuda.
