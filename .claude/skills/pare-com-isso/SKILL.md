@@ -88,12 +88,17 @@ Um ator atravessa o vídeo (tanque da vontade, celular). A imagem tem de dizer o
 Mais de 112 palavras passa de 45 s nesta voz (≈2,6 palavras/s).
 
 ## 1c. Onde rodar o pesado: Kaggle do Galvão (pedido dele, 22/12/2026)
+**Trabalho INTEIRO no Kaggle (ordem do Galvão, 22/12/2026):** vozes, ampliação de clipes com IA, render, som e testes rodam lá. Na sessão ficam só o código, os quadros de conferência e a entrega.
+- `python3 scripts/kaggle/roda.py base` (assets fixos, só quando mudarem) → `envia <notebook> <tarefa.sh> [ENV=valor] [FONTES=outro-notebook]` → `espera <notebook>` → `baixa <notebook>`. Tarefas em `scripts/kaggle/*.sh`; o caminho lá é o mesmo daqui (`/home/user/video-studio`). Tudo privado, sem `.env` nem `.git`.
+- **Limite de consultas:** perguntar o estado no máximo 1 vez por minuto. Mais que isso o Kaggle devolve 429 e trava tudo por minutos. Juntar tudo em UM trabalho: cada envio pode esperar na fila da placa.
+- **O que a placa acelera:** vozes e ampliação. O render do Remotion usa CPU; lá o ganho é de RAM. Anotar aqui os tempos medidos.
+- Antes de enviar: `tsc --noEmit`, conferência dos planos e meia dúzia de quadros parados aqui, para não gastar uma rodada com erro bobo.
 O Galvão quer que a geração dos vídeos use o Kaggle dele, por causa da RAM e da placa de vídeo. É a PRIMEIRA opção para o que pesa; este container é a reserva.
 - **Manda para o Kaggle:** vozes do elenco (`scripts/video/elenco.py`, usa a placa sozinho quando existe) e qualquer modelo de IA local. É onde a placa mais ajuda.
 - **Render do Remotion:** desenha por CPU (swiftshader), então lá o ganho é a RAM para rodar 2 em paralelo, não a placa. Medir antes de mudar o render de lugar.
 - **Fica aqui:** roteiro, cenas, ensaio, portão, entrega, commit.
 - **Acesso:** (a) conector do Composio, se estiver ligado na sessão; (b) API do Kaggle (`www.kaggle.com`) com a chave salva nos segredos do ambiente. Chave NUNCA em chat, arquivo ou commit. Sem acesso: seguir aqui e avisar em uma linha, sem travar o lote.
-- **Regras:** notebook e dataset sempre PRIVADOS; subir só `falas.txt`, as vozes sintéticas e o script, nunca credencial nem o repositório inteiro; nada pago; não mexer nos outros notebooks dele; conferir a cota semanal de GPU antes; baixar o resultado e passar no mesmo portão.
+- **Regras:** notebook e dataset sempre PRIVADOS; subir só código e assets do vídeo, nunca credencial nem histórico do git; nada pago; não mexer nos outros notebooks dele; conferir a cota semanal de GPU antes; baixar o resultado e passar no mesmo portão.
 - **Comandos (testados em 22/12):** `python3 scripts/video/kaggle_vozes.py envia <slugs…>` → `… estado` até `COMPLETE` → `… baixa <slugs…>` → `timing.py`, `som.py`, `balanco.py`, `ensaio.sh`, `margem.py`, `pipeline.sh`. Cria/atualiza só `pare-vozes-entrada` (dataset) e `pare-vozes-elenco` (notebook), os dois privados.
 - **Medido em 22/12:** Tesla T4, 31 GB de RAM; 70 s instalando, ~100 s baixando o modelo, depois ~13 s por fala (15 falas em 5 min, todas com nota 1,0). Aqui: 40 a 120 s por fala. Mandar o LOTE inteiro de uma vez, para pagar a instalação uma vez só.
 - A linha de comando do Kaggle fala com `api.kaggle.com`; o script a aponta para `www.kaggle.com/api`, que é o endereço da credencial salva. Não pedir outra chave por isso.
