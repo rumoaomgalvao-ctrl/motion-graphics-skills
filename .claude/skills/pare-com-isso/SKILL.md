@@ -87,6 +87,16 @@ Saída: `roteiros/auditoria-pack-AAAA-MM-DD.md` (repo e Drive): original × novo
 Um ator atravessa o vídeo (tanque da vontade, celular). A imagem tem de dizer o que a frase diz: leia quadro × frase.
 Mais de 112 palavras passa de 45 s nesta voz (≈2,6 palavras/s).
 
+## 1c. Onde rodar o pesado: Kaggle do Galvão (pedido dele, 22/12/2026)
+O Galvão quer que a geração dos vídeos use o Kaggle dele, por causa da RAM e da placa de vídeo. É a PRIMEIRA opção para o que pesa; este container é a reserva.
+- **Manda para o Kaggle:** vozes do elenco (`scripts/video/elenco.py`, usa a placa sozinho quando existe) e qualquer modelo de IA local. É onde a placa mais ajuda.
+- **Render do Remotion:** desenha por CPU (swiftshader), então lá o ganho é a RAM para rodar 2 em paralelo, não a placa. Medir antes de mudar o render de lugar.
+- **Fica aqui:** roteiro, cenas, ensaio, portão, entrega, commit.
+- **Acesso:** (a) conector do Composio, se estiver ligado na sessão; (b) API do Kaggle (`www.kaggle.com`) com a chave salva nos segredos do ambiente. Chave NUNCA em chat, arquivo ou commit. Sem acesso: seguir aqui e avisar em uma linha, sem travar o lote.
+- **Regras:** notebook e dataset sempre PRIVADOS; subir só `falas.txt`, as vozes sintéticas e o script, nunca credencial nem o repositório inteiro; nada pago; não mexer nos outros notebooks dele; conferir a cota semanal de GPU antes; baixar o resultado e passar no mesmo portão.
+- **Situação em 22/12:** ainda NÃO testado (nesta sessão não havia acesso). Na primeira vez que funcionar, trocar esta linha pelos comandos exatos e pelos tempos medidos.
+- **Memória aqui (16 GB):** cada gerador de voz usa ~5 GB. No máximo 2 geradores + 1 render; não abrir o whisper medium junto (derrubou um gerador em 22/12).
+
 ## 2. Pipeline de um vídeo (o que funcionou na recomposição v6, 21/12)
 1. **Varredura + leitura**: Drive (paginando até o fim), forma definitiva, pack, instrução, última auditoria. Conferir hashes.
 2. **Voz**: rascunho Achird (`narrar-gemini.py` — gera 1 vez, recusa retake) → `alinhar.py` (faster-whisper) →
