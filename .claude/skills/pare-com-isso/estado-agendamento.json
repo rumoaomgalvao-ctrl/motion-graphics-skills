@@ -1,7 +1,7 @@
 {
   "_leia": "Memória da execução diária (seção 7 do SKILL.md). Arquivos do Galvão já lidos e tratados na pasta 'Biblioteca de componentes - modelo'. Toda execução que tratar um arquivo novo acrescenta o id aqui, com a data e o que foi feito.",
   "pasta": "1cyi1RqYkQKLiCbyOwdOuhG2oPVNCXZRL",
-  "situacao": "7 vídeos v2 APROVADOS pelo Galvão em 22/12 (24/12 07:30, 09:30, 12:00, 15:00; doce 25/12 12:00; roda 26/12 12:00; episódio 26/12 18:00). Linhas em roteiros/linhas-fila-aprovadas-2026-12-22.md. A v1 não vai para a fila. Próximos temas sem vídeo: 24/12 18h e 21h, depois 25/12. ATENÇÃO: o tema de 24/12 21h (foto que você não lembra) repete o apagão v2: propor outro ângulo. Vozes no Kaggle (seção 1c). 22/12 tarde: roteiros natal-pudim (24/12 18h) e natal-carona (24/12 21h, no lugar da foto da ceia) APROVADOS e EM PRODUÇÃO por outra sessão: não refazer.",
+  "situacao": "22/12 12:37: as 7 linhas aprovadas JÁ estão na fila. Em produção nesta conversa: natal-pudim (24/12 18h) e natal-carona (24/12 21h). AGUARDANDO OK de roteiro: coração (25/12 07:30), geladeira (25/12 09:30), travessa (25/12 15h), equipe da noite (18h), plano do gato (21h), só tomo dois (31/12 07:30). Pergunta aberta: 24/12 21h carona x cadeira (sugestão: carona). Vozes no Kaggle ou aqui; render só na sessão.",
   "ultimaEntrega": "7 vídeos v2 (2026-12-22)",
   "tratados": {
     "1oF1q_WF0yKXqffMHLZKK7YXUsOv0z-2J": "INSTRUCAO-RECOMPOR-MODELO-2026-12-21.md — executada (v6, 21/12)",
@@ -15,6 +15,8 @@
     "167J6kyHOgzMk3h85_vclKwYE4mmrT3gS": "texto-pronto do pack de Natal — lido",
     "15NQvpltqpQ0aM0GgyUjrovSkWo5sYOTy": "fila-postagem-pare.md — muda sempre; reler toda execução",
     "1bxHxkSHHKnSHEmBSvRVzk-h9nYcFzS1z": "plano temático Natal/Ano Novo — lido",
-    "1THAepQ0c6TX6v5vFIjy8uKLLWVnQ6czC": "template de pack — lido"
+    "1THAepQ0c6TX6v5vFIjy8uKLLWVnQ6czC": "template de pack — lido",
+    "16gMtHUE060VvtQ74I9BlpBcinDIH4nzc": "pack 24/12 18h a 25/12 09h30 — auditado na rodada de 22/12 06:37; pudim e carona aprovados e em produção; coração e geladeira aguardam ok",
+    "1C9B16nhPFlimHpur_zr_BAjO59hyrSKn": "pack 25/12 15h-21h + 31/12 07h30 — auditado 22/12 12:37, 4 roteiros reescritos aguardando ok (roteiros/auditoria-pack-natal-25-31-12-2026-12-22.md)"
   }
 }

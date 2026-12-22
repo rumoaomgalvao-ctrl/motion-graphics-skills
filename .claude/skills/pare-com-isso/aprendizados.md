@@ -112,3 +112,8 @@ O que quebrou e a regra que ficou:
 - **Antes de renderizar, nesta ordem:** `provisorio.py` + `cenas.sh` (ver cenas sem voz) → `margem.py` (botões) → `presync.py --aplica` (legenda) → `ensaio.sh` → `pipeline.sh`. Isso evita quase toda repetição de render.
 - Legenda quebra em ":" para não entregar a fala junto com o narrador ("MESA: DUAS.").
 - Legenda de postagem segue a fila: texto + CAPS AD/SUS + CVV 188 + 5 hashtags. Gerar com `scripts/video/linhas_fila.py`. Ler a fila ANTES de propor horário e conferir se a história nova repete um tema já marcado.
+
+## 22/12/2026 · rodada das 12:37 (pack de 25/12 e 31/12)
+- Os packs voltam sempre ao molde "fato, Mas, explicação, conselho, quem é você". Reescrever como cena é o padrão, não a exceção. Conferir cada tema contra os vídeos já aprovados antes de escrever (visita x golinho, open bar x taça).
+- Quando a rodada agendada e a conversa tratam o mesmo horário, vale o roteiro que tem ok do Galvão; o outro vira reserva, e a pergunta vai no aviso.
+- Fonte da página de recusa do NIAAA: www.rethinkingdrinking.niaaa.nih.gov/tools/worksheets-more/building-your-drink-refusal-skills (sem "www" não abre).
