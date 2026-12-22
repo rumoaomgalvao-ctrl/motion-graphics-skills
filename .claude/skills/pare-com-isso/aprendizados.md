@@ -5,6 +5,18 @@ Ao fim de cada execução: acrescente uma entrada e promova ao SKILL.md o que se
 
 ---
 
+## 2026-12-21/22 — sete vídeos numa noite (4 de Natal + episódio, roda, doce)
+- O que mais economizou: cenas prontas em `cenas.tsx`; cada vídeo virou uma lista de ~12 cenas curtas. Peças novas entram antes, com teste.
+- Objeto fino e alto (taça) deixa a metade de baixo vazia mesmo sendo "herói": o cérebro pequeno ao lado, olhando, resolve e conta a história.
+- Retângulo girado (foto) entra na coluna de botões pela PONTA: largura ≤ 690 px centrada em x 0,46.
+- Mão em repouso desce ~150 px abaixo do pulso: em y ≥ 0,60 ela encosta na legenda.
+- Mão por cima do rosto do cérebro no final: a mão barra o OBJETO, nunca tapa o ator.
+- Três `render.mjs` ao mesmo tempo às vezes saem com código 13 (não é erro do vídeo): no máximo 2.
+- 1ª rodada do portão: 1 de 7 aprovado. Motivos: metade de baixo vazia (5), cena parada (3), botões (3), legenda (3), master leve (2, resolvido
+  com `src/videos/<slug>/crf`). Antes do render, perguntar de cada cena: o que há embaixo? o que se move? As duas perguntas evitam quase tudo.
+- Final com tela apagada morre: o ator tem de estar lá reagindo.
+- Dois LiquidFill na mesma cena trocavam o recorte (id igual): id agora leva a posição.
+
 ## 2026-12-21 (22h) — auditoria do primeiro pack de Natal
 - O pack vem revisado por outro assistente e com hash, mas ainda precisava de reescrita: frases de 11 a 12 palavras, sem batidas, sem "Repare", a
   mesma dica em dois vídeos e um fato sem fonte (contar doses pelo nível do copo). Procurar sempre esses quatro defeitos.

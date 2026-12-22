@@ -1,8 +1,8 @@
 {
   "_leia": "Memória da execução diária (seção 7 do SKILL.md). Arquivos do Galvão já lidos e tratados na pasta 'Biblioteca de componentes - modelo'. Toda execução que tratar um arquivo novo acrescenta o id aqui, com a data e o que foi feito.",
   "pasta": "1cyi1RqYkQKLiCbyOwdOuhG2oPVNCXZRL",
-  "situacao": "MODELO APROVADO: Galvão, 21/12/2026, \"Aprovado o v7 e os roteiros, pode gerar as vozes\". v7 é a régua. Produção liberada para roteiro aprovado por ele. Postar continua sendo só com ele. Pack de Natal (24/12) auditado, esperando ok do texto.",
-  "ultimaEntrega": "v7 + onda v1 + vibra v1 (2026-12-21)",
+  "situacao": "Modelo v7 aprovado (régua). 7 vídeos entregues em entregas/2026-12-22/ (4 de Natal 24/12, episodio, roda, doce), textos aprovados; FALTA o Galvão aprovar os vídeos para a fila. Próximos temas da fila sem vídeo: 24/12 18h e 21h, depois 25/12.",
+  "ultimaEntrega": "7 vídeos v1 (2026-12-22)",
   "tratados": {
     "1oF1q_WF0yKXqffMHLZKK7YXUsOv0z-2J": "INSTRUCAO-RECOMPOR-MODELO-2026-12-21.md — executada (v6, 21/12)",
     "1OOaT-C73wFQAHgj1df_cJPkz1uIMVVWZ": "forma-definitiva — relida 21/12 22h, com a seção 13 (portão v7)",
@@ -11,7 +11,7 @@
     "14v_P5gB6RNKFCaQeIQl0ub_SMLXa_CJH": "refs-galvao-2026-12-20-disseccao.md — referência",
     "1h9wLjEVQEhhHZJyOkmntWHjz6GpiOeNd": "catalogo-efeitos-claude-code-remotion.md — biblioteca construída",
     "16qkZ3BQEJQI9cONDUp5QdS2h-YgmKGWG": "LEIA-ME-BIBLIOTECA-CLAUDE-CODE.md — referência",
-    "1HAjXJ2i54D6cNhJc9U7p7PSopUIc4hM0": "pack-natal-24-12 — auditado 21/12, 4 roteiros reescritos, ESPERANDO OK do Galvão (não gerar voz antes)",
+    "1HAjXJ2i54D6cNhJc9U7p7PSopUIc4hM0": "pack-natal-24-12 — roteiros reescritos, aprovados e produzidos (22/12)",
     "167J6kyHOgzMk3h85_vclKwYE4mmrT3gS": "texto-pronto do pack de Natal — lido",
     "15NQvpltqpQ0aM0GgyUjrovSkWo5sYOTy": "fila-postagem-pare.md — muda sempre; reler toda execução",
     "1bxHxkSHHKnSHEmBSvRVzk-h9nYcFzS1z": "plano temático Natal/Ano Novo — lido",

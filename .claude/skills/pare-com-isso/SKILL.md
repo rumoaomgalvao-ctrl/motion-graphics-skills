@@ -77,11 +77,13 @@ Saída: `roteiros/auditoria-pack-AAAA-MM-DD.md` (repo e Drive): original × novo
 **Texto mexido precisa do ok do Galvão antes da voz** (a voz é gerada uma vez só). Depois do ok: `trava.json` e seção 1b.
 
 ## 1b. Vídeo NOVO, caminho rápido (usado em `onda` e `vibra`, 21/12)
-`src/videos/<slug>/`: `editorial.txt` + `trava.json` (hash + frase de aprovação) → `python3 scripts/video/voz.py <slug>` (1 geração,
-só com ok do Galvão) → `<py whisper> scripts/video/alinhar.py <slug>` → `python3 -I scripts/video/timing.py <slug>` → `roteiro.ts` +
-`Video.tsx` (só as CENAS; legenda, voz, música, loop, dissolve e travas vêm de `src/videos/kit.tsx`; âncora `f(i, "palavra")`) →
-registrar em `src/videos/Root.tsx` → `VIDEO=<slug> bash scripts/video/folha.sh 28 saida.jpg` e OLHAR a folha inteira →
-`bash scripts/video/pipeline.sh <slug> v1` (sai com erro se reprovar) → olhar `quadros-*.jpg`.
+1. `python3 scripts/video/novo.py <roteiros.json> "<frase do ok>"` (trava, pastas e `roteiro.ts`) → `voz.py <slug> "<orientação>"` (1 geração, só com ok).
+2. Passou de 43,4 s ou o "mas" caiu depois de 6 s? `ritmo.py <slug> 43.4 [abertura_s]` encurta só as pausas. Nunca acelerar, nunca gerar de novo.
+3. `<py whisper> scripts/video/alinhar.py <slug>` → `python3 -I scripts/video/timing.py <slug>`. Palavra "trocada" pelo whisper: ouvir o trecho com o modelo medium.
+4. `Video.tsx`: só cenas. `src/videos/cenas.tsx` tem as prontas (Cerebro, Olha, Ilha, CorpoSobe, Orgao, Pausa, Trio, Caminhos, TacaGrande, Surge, Obj);
+   `kit.tsx` faz legenda, voz, música, loop, dissolve, travas e `rodape` (MesaPosta em mesa, SofaSala em casa). Âncora `q("palavra", n)`, maiúscula conta.
+5. `python3 scripts/video/registra.py` → `VIDEO=<slug> bash scripts/video/folha.sh 26 saida.jpg 23` e OLHAR quadro × frase.
+6. `bash scripts/video/lote.sh v1 <slugs…>` (2 por vez, em segundo plano) → `out/videos/lote-v1.txt`. Reprovou: corrija e rode de novo só aquele.
 Um ator atravessa o vídeo (tanque da vontade, celular). A imagem tem de dizer o que a frase diz: leia quadro × frase.
 Mais de 112 palavras passa de 45 s nesta voz (≈2,6 palavras/s).
 
