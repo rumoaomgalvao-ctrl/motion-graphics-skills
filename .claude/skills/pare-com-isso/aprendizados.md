@@ -103,3 +103,11 @@ O que quebrou e a regra que ficou:
   só em "não a bebida"; o mesmo estalo em "o som volta"). Fazer essa leitura em TODO vídeo, não só QA técnico.
 - Redesenho: amostrar as cores das folhas (pixel) antes de desenhar; paleta de personagem `CHAR` em tokens.ts.
 - Antes/depois: worktree do commit anterior (`git worktree add … <commit>` + `cp -al node_modules`) para renderizar o "antes".
+
+## 22/12/2026 · v2 dos sete: história em vez de aula (pedido do Galvão)
+- **Roteiro é cena, não explicação.** Alguém quer algo, algo atrapalha, algo muda. O final responde à PRIMEIRA cena; nunca terminar em conselho. Proibido repetir o molde "Repare → Hoje, faz X → vai … de novo" em dois vídeos do mesmo lote. Conferir a linha do tempo (o apagão pulava de "véspera" para "ano que vem").
+- **Quem fala, fala.** Diálogo com voz própria (`elenco.py`) e personagem com acessório (`src/videos/pessoas.tsx`): avó de óculos, tio de gorro e bigode, tia com flor, mãe de lenço, prima de rabo de cavalo, garçom de gravata, amiga de laço.
+- **Som:** uma música CC0 por vídeo, 10 a 17 efeitos na palavra, silêncio de verdade na virada (`som.py`). Voz ≥ 12 dB acima da trilha (`balanco.py`). Efeito nunca em cima da fala de personagem: "olha o pavê!" sumiu por isso.
+- **Voz:** fala curta demais perde sílaba ("tá quase!" virou "quase"); usar 4 palavras ou mais. Palavra que o teste ouve errado ("Cobre") troca-se por sinônimo.
+- **Antes de renderizar, nesta ordem:** `provisorio.py` + `cenas.sh` (ver cenas sem voz) → `margem.py` (botões) → `presync.py --aplica` (legenda) → `ensaio.sh` → `pipeline.sh`. Isso evita quase toda repetição de render.
+- Legenda quebra em ":" para não entregar a fala junto com o narrador ("MESA: DUAS.").

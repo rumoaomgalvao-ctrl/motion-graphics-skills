@@ -94,7 +94,9 @@ O Galvão quer que a geração dos vídeos use o Kaggle dele, por causa da RAM e
 - **Fica aqui:** roteiro, cenas, ensaio, portão, entrega, commit.
 - **Acesso:** (a) conector do Composio, se estiver ligado na sessão; (b) API do Kaggle (`www.kaggle.com`) com a chave salva nos segredos do ambiente. Chave NUNCA em chat, arquivo ou commit. Sem acesso: seguir aqui e avisar em uma linha, sem travar o lote.
 - **Regras:** notebook e dataset sempre PRIVADOS; subir só `falas.txt`, as vozes sintéticas e o script, nunca credencial nem o repositório inteiro; nada pago; não mexer nos outros notebooks dele; conferir a cota semanal de GPU antes; baixar o resultado e passar no mesmo portão.
-- **Situação em 22/12:** ainda NÃO testado (nesta sessão não havia acesso). Na primeira vez que funcionar, trocar esta linha pelos comandos exatos e pelos tempos medidos.
+- **Comandos (testados em 22/12):** `python3 scripts/video/kaggle_vozes.py envia <slugs…>` → `… estado` até `COMPLETE` → `… baixa <slugs…>` → `timing.py`, `som.py`, `balanco.py`, `ensaio.sh`, `margem.py`, `pipeline.sh`. Cria/atualiza só `pare-vozes-entrada` (dataset) e `pare-vozes-elenco` (notebook), os dois privados.
+- **Medido em 22/12:** Tesla T4, 31 GB de RAM; 70 s instalando, ~100 s baixando o modelo, depois ~13 s por fala (15 falas em 5 min, todas com nota 1,0). Aqui: 40 a 120 s por fala. Mandar o LOTE inteiro de uma vez, para pagar a instalação uma vez só.
+- A linha de comando do Kaggle fala com `api.kaggle.com`; o script a aponta para `www.kaggle.com/api`, que é o endereço da credencial salva. Não pedir outra chave por isso.
 - **Memória aqui (16 GB):** cada gerador de voz usa ~5 GB. No máximo 2 geradores + 1 render; não abrir o whisper medium junto (derrubou um gerador em 22/12).
 
 ## 2. Pipeline de um vídeo (o que funcionou na recomposição v6, 21/12)

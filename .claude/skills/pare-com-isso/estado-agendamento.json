@@ -1,8 +1,8 @@
 {
   "_leia": "Memória da execução diária (seção 7 do SKILL.md). Arquivos do Galvão já lidos e tratados na pasta 'Biblioteca de componentes - modelo'. Toda execução que tratar um arquivo novo acrescenta o id aqui, com a data e o que foi feito.",
   "pasta": "1cyi1RqYkQKLiCbyOwdOuhG2oPVNCXZRL",
-  "situacao": "Modelo v7 aprovado (régua). 7 vídeos entregues em entregas/2026-12-22/ (4 de Natal 24/12, episodio, roda, doce), textos aprovados; FALTA o Galvão aprovar os vídeos para a fila. Próximos temas da fila sem vídeo: 24/12 18h e 21h, depois 25/12.",
-  "ultimaEntrega": "7 vídeos v1 (2026-12-22)",
+  "situacao": "7 vídeos v2 (histórias novas, elenco de vozes, som gratuito) entregues em entregas/2026-12-22-v2/. A v1 NÃO vai para a fila. FALTA o Galvão aprovar os vídeos. Próximos temas da fila sem vídeo: 24/12 18h e 21h, depois 25/12. Vozes: gerar no Kaggle (skill, seção 1c).",
+  "ultimaEntrega": "7 vídeos v2 (2026-12-22)",
   "tratados": {
     "1oF1q_WF0yKXqffMHLZKK7YXUsOv0z-2J": "INSTRUCAO-RECOMPOR-MODELO-2026-12-21.md — executada (v6, 21/12)",
     "1OOaT-C73wFQAHgj1df_cJPkz1uIMVVWZ": "forma-definitiva — relida 21/12 22h, com a seção 13 (portão v7)",
